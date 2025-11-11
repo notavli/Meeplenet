@@ -1,0 +1,31 @@
+.message-container::-webkit-scrollbar{
+  display: none;
+}
+
+.scroll-hidden {
+  -ms-overflow-style: none;  /* IE/Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+:host ::ng-deep emoji-mart {
+  width: 100%;
+}
+
+:host ::ng-deep emoji-mart-anchors .emoji-mart-anchors {
+  display: flex;
+  flex-direction: row;
+}
+
+:host ::ng-deep emoji-mart-anchors div span div svg {
+  cursor: pointer;
+}
+
+:host ::ng-deep emoji-mart-anchors div span div svg:hover {
+  background-color: #d1e7ff;
+  border-radius: 50%;
+  padding: 2px;
+}
+
+.draggable {
+  position: absolute;
+}

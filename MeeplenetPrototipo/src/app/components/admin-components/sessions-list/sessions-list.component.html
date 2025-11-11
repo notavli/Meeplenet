@@ -1,0 +1,29 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+<table class="min-w-full border-collapse border border-[#FFB089] rounded-md overflow-hidden">
+  <thead class="bg-fuchsia-800 text-white">
+    <tr>
+      <th class="px-4 py-2 border-b border-fuchsia-600 text-left">Nombre</th>
+      <th class="px-4 py-2 border-b border-fuchsia-600 text-left">Creador</th>
+      <th class="px-4 py-2 border-b border-fuchsia-600 text-left">Juego</th>
+      <th class="px-4 py-2 border-b border-fuchsia-600 text-left">Ubicación</th>
+      <th class="px-4 py-2 border-b border-fuchsia-600 text-left">Fecha</th>
+      <th class="px-4 py-2 border-b border-fuchsia-600 text-left">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let session of sessions" class="border-b border-gray-300 hover:bg-gray-100 cursor-pointer transition-colors duration-200">
+      <td class="px-4 py-2 text-gray-700">{{ session.name }}</td>
+      <td class="px-4 py-2 text-gray-700">{{ session.creator?.username }}</td>
+      <td class="px-4 py-2 text-gray-700">{{ session.game?.name }}</td>
+      <td class="px-4 py-2 text-gray-700">{{ session.session_location }}</td>
+      <td class="px-4 py-2 text-gray-700">{{ session.session_date | date:'medium' }}</td>
+      <td class="px-4 py-2">
+        <button (click)="deleteSession(session.id)" 
+                class="bg-red-600 hover:bg-red-700 text-white font-semibold px-3 py-1 rounded transition">
+          Eliminar
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>

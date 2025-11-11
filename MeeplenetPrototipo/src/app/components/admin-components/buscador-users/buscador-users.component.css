@@ -1,0 +1,117 @@
+.search-container {
+    max-width: 350px;
+    margin: 20px auto;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+  
+  .search-container h2 {
+    font-size: 1.3rem;
+    color: #444;
+    margin-bottom: 12px;
+  }
+  
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 8px;
+    padding: 5px;
+    border: 1px solid #ddd;
+  }
+  
+  .search-box input {
+    flex: 1;
+    border: none;
+    padding: 8px;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    outline: none;
+  }
+  
+  .search-box button {
+    background: #8f3289;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+  }
+  
+  .search-box button:hover {
+    background: #0056b3;
+  }
+  
+  .search-container div {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #555;
+  }
+  
+  .search-results {
+    margin-top: 15px;
+    text-align: left;
+  }
+  
+  .search-results h3 {
+    color: #007bff;
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+  
+  .game-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    margin-top: 5px;
+  }
+  
+  .game-item button {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .game-item button:hover {
+    background: #218838;
+  }
+  
+ 
+  .resultadoBuscador {
+    display: flex;
+    justify-content: space-between; /* separa el texto a la izquierda y la imagen a la derecha */
+    align-items: center;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+    width: 100%;
+  }
+  
+  .resultadoBuscador:hover {
+    background-color: #f0f0f0;
+  }
+  
+  .miniatura-img {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-left: 10px; /* separa de la palabra */
+  }
+  
+  

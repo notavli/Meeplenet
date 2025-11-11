@@ -1,0 +1,13 @@
+
+@if (isLogged) {
+  <app-navbarlogged class="z-50" (isLogged)="handleLogout()"></app-navbarlogged>
+  <app-navbar-admin class="relative"></app-navbar-admin> 
+  <app-chat-menu class="z-[9999]"></app-chat-menu>
+} @else {
+  <app-navbar></app-navbar>
+}
+
+<router-outlet />
+
+<app-footer></app-footer>
+

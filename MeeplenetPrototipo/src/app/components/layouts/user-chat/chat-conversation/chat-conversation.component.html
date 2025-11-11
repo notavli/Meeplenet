@@ -1,0 +1,111 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+<!-- Container of user conversations -->
+<div [ngClass]="{
+  'w-full h-[65%]': !isExpanded(),
+  'w-full h-[88%] my-2': isExpanded()
+}" class="w-full h-[75%] bg-[#478B85] rounded-md pt-2 relative overflow-hidden">
+  <img src="images/web/bg-chat.png" alt="" class="absolute inset-0 w-full h-full rounded-md object-cover z-0">
+
+  @if (loadHistory) {
+  <!-- Shows the conversation history if it exists -->
+  <div [ngClass]="{
+    'h-[82%]': !isExpanded(),
+    'h-[92%]': isExpanded()
+  }" #messageContainer
+  id="messageContainer" class="relative w-full flex flex-col overflow-y-auto message-container cursor-default">
+    @for (msg of history; track $index) {
+      <div 
+        [ngClass]="{
+          'self-end bg-blue-400': msg.from === currentUser?.id,
+          'self-start bg-gray-400': msg.from === receptor.id
+        }"
+        class="msj px-3 py-2 mx-2 my-1 text-sm rounded-md break-words max-w-[80%] w-fit"
+        >
+        <div>{{ msg.message }}
+          <div class="text-[.6rem] text-gray-700 text-end">{{ formatTime(msg.timestamp) }}</div>
+        </div>
+      </div>
+    }
+  </div>
+  } @else if (!loadHistory) {
+    <!-- Shows the empty conversation block -->
+  <div class="w-full h-[75%] bg-[#478B85] rounded-md pt-2">
+    <div role="status" class="flex h-full justify-center items-center">
+      <svg aria-hidden="true" class="w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-[#478B85]" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
+          <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
+      </svg>
+    </div>
+  </div>
+  }      
+  <!-- Emoji menu -->
+  @if (!hideEmojis) {
+    @if (!isExpanded()) {
+    <div
+      class=" relative h-[90%] w-[400px] p-4 bg-white flex justify-center bottom-55 z-3001 overflow-auto border rounded-md">
+      <emoji-mart
+        class="cursor-default"
+        (emojiClick)="addEmoji($event)"
+        [theme]="'light'"
+        [locale]="'es'"
+        [i18n]="i18n"
+        [enableSearch]="false"
+      >
+      </emoji-mart>
+    </div>
+  } @else {
+      <div [ngClass]="{
+        'cursor-grabbing': isDragging,
+        'cursor-grab': !isDragging
+      }"
+        class="draggable h-[400px] max-w-fit bottom-12 left-1 bg-[#478B85] flex justify-center z-3001 overflow-auto border rounded-md cursor-grab"
+        (mousedown)="startDrag($event)"
+        #draggableBox>
+        <emoji-mart
+          class="cursor-default m-3"
+          (emojiClick)="addEmoji($event)"
+          [theme]="'light'"
+          [locale]="'es'"
+          [i18n]="i18n"
+          [enableSearch]="false"
+        >
+        </emoji-mart>
+      </div>
+    }
+  }
+  <div [ngClass]="{
+    'w-[99.5%]': isExpanded(),
+    'w-[98%]': !isExpanded()
+  }"
+  class=" flex items-center absolute h-8 mx-1 bottom-2 bg-white border rounded-md z-3001">
+  <!-- Button to display the emoji menu -->
+    <button class="cursor-pointer active:scale-95" (click)="showEmojis()">
+      <svg class="w-5 h-5 text-gray-800 ps-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.99 9H15M8.99 9H9m12 3a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM7 13c0 1 .507 2.397 1.494 3.216a5.5 5.5 0 0 0 7.022 0C16.503 15.397 17 14 17 13c0 0-1.99 1-4.995 1S7 13 7 13Z"/>
+      </svg>  
+    </button>
+    <input id="message-input"
+        type="text"
+        [(ngModel)]="msg" 
+        placeholder="Escribe un mensaje"
+        class="outline-none text-sm ps-2 w-[95%] msg"
+        (keydown.enter)="send()"
+        spellcheck="true"
+        lang="es"
+    />
+    <!-- Button to send files -->
+    <button class="cursor-pointer active:scale-95">
+      <svg class="w-4 h-4 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8v8a5 5 0 1 0 10 0V6.5a3.5 3.5 0 1 0-7 0V15a2 2 0 0 0 4 0V8"/>
+      </svg>    
+    </button>
+    <!-- Button to send message -->
+    <button class="cursor-pointer active:scale-95" (click)="send()">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-800 me-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path d="M22 2L11 13"/>
+        <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke-width="2"/>
+      </svg>
+    </button>
+  </div>
+</div>

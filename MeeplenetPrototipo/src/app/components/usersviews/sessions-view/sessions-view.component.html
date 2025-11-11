@@ -1,0 +1,149 @@
+  <!-- Contenedor del encabezado con botón centrado -->
+ 
+  <app-page-title [title]="'Crear sesiones'"></app-page-title>
+  <div class="min-h-[30vh]">
+
+  <div class="w-full flex mt-10 justify-center">
+    <button
+      class="bg-[#77B9B2] hover:bg-[#66a9a2] text-white font-semibold py-2 px-6 rounded shadow"
+      (click)="goToCreateSession()"
+    >
+      Crear sesión
+    </button>
+  </div>
+
+<!-- Contenedor principal sin fondo -->
+<div class="flex flex-col md:flex-row gap-8">
+
+
+
+  <!-- Contenedor de sesiones lado a lado -->
+  <div class="flex flex-col md:flex-row w-full gap-8">
+
+    <!-- Tus Sesiones - izquierda -->
+    <div class="flex-1">
+      @if (mySessions.length > 0) {
+        <section>
+          <h2 class="text-lg font-semibold text-[#777777] mb-4">Tus Sesiones</h2>
+
+          <!-- Tabla para desktop/tablet -->
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full table-auto border-collapse text-[#777777] shadow-sm rounded-lg overflow-hidden">
+              <thead class="bg-[#FFB089] text-white">
+                <tr>
+                  <th class="px-4 py-2 border-b border-[#77B9B2]">Nombre</th>
+                  <th class="px-4 py-2 border-b border-[#77B9B2]">Juego</th>
+                  <th class="px-4 py-2 border-b border-[#77B9B2]">Ubicación</th>
+                  <th class="px-4 py-2 border-b border-[#77B9B2]">Fecha</th>
+                  <th class="px-4 py-2 border-b border-[#77B9B2]">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (session of mySessions; track session.id) {
+                  <tr class="border-b border-[#77B9B2]  transition-colors cursor-pointer">
+                    <td class="px-4 py-2">{{ session.name }}</td>
+                    <td class="px-4 py-2">{{ session.game?.name }}</td>
+                    <td class="px-4 py-2">{{ session.session_location }}</td>
+                    <td class="px-4 py-2">{{ session.session_date | date: 'medium' }}</td>
+                    <td class="px-4 py-2 flex space-x-2">
+                      <button
+                        class="bg-[#FFB089] hover:bg-[#e69b70] text-white font-semibold py-1 px-3 rounded text-sm"
+                        (click)="editSession(session.id)"
+                      >
+                        Editar
+                      </button>
+                      <button
+                        class="bg-[#E94F37] hover:bg-[#cc4230] text-white font-semibold py-1 px-3 rounded text-sm"
+                        (click)="confirmDelete(session.id, session.name)"
+                      >
+                        Eliminar
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tarjetas para móvil -->
+          <div class="md:hidden space-y-4">
+            @for (session of mySessions; track session.id) {
+              <div class="border border-[#77B9B2] rounded-lg p-4 shadow-sm">
+                <p class="font-semibold text-[#777777]">{{ session.name }}</p>
+                <p><span class="text-[#77B9B2] font-semibold">Juego:</span> {{ session.game?.name }}</p>
+                <p><span class="text-[#77B9B2] font-semibold">Ubicación:</span> {{ session.session_location }}</p>
+                <p><span class="text-[#77B9B2] font-semibold">Fecha:</span> {{ session.session_date | date: 'medium' }}</p>
+                <div class="mt-3 flex space-x-2">
+                  <button
+                    class="bg-[#FFB089] hover:bg-[#e69b70] text-white font-semibold py-1 px-3 rounded text-sm"
+                    (click)="editSession(session.id)"
+                  >
+                    Editar
+                  </button>
+                  <button
+                    class="bg-[#E94F37] hover:bg-[#cc4230] text-white font-semibold py-1 px-3 rounded text-sm"
+                    (click)="confirmDelete(session.id, session.name)"
+                  >
+                    Eliminar
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+      }
+    </div>
+
+    <!-- Sesiones Invitado - derecha -->
+    <div class="flex-1">
+      @if (invitedSessions.length > 0) {
+        <section>
+          <h2 class="text-lg font-semibold text-[#777777] mb-4">Sesiones Invitado</h2>
+
+          <!-- Tabla para desktop/tablet -->
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full table-auto border-collapse text-[#777777] shadow-sm rounded-lg overflow-hidden">
+              <thead class="bg-[#77B9B2] text-white">
+                <tr>
+                  <th class="px-4 py-2 border-b border-[#FFB089]">Nombre</th>
+                  <th class="px-4 py-2 border-b border-[#FFB089]">Creador</th>
+                  <th class="px-4 py-2 border-b border-[#FFB089]">Juego</th>
+                  <th class="px-4 py-2 border-b border-[#FFB089]">Ubicación</th>
+                  <th class="px-4 py-2 border-b border-[#FFB089]">Fecha</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (session of invitedSessions; track session.id) {
+                  <tr class="border-b border-[#FFB089] transition-colors cursor-pointer">
+                    <td class="px-4 py-2">{{ session.name }}</td>
+                    <td class="px-4 py-2">{{ session.creator?.username }}</td>
+                    <td class="px-4 py-2">{{ session.game?.name }}</td>
+                    <td class="px-4 py-2">{{ session.session_location }}</td>
+                    <td class="px-4 py-2">{{ session.session_date | date: 'medium' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tarjetas para móvil -->
+          <div class="md:hidden space-y-4">
+            @for (session of invitedSessions; track session.id) {
+              <div class="border border-[#FFB089] rounded-lg p-4 shadow-sm">
+                <p class="font-semibold text-[#777777]">{{ session.name }}</p>
+                <p><span class="text-[#77B9B2] font-semibold">Creador:</span> {{ session.creator?.username }}</p>
+                <p><span class="text-[#77B9B2] font-semibold">Juego:</span> {{ session.game?.name }}</p>
+                <p><span class="text-[#77B9B2] font-semibold">Ubicación:</span> {{ session.session_location }}</p>
+                <p><span class="text-[#77B9B2] font-semibold">Fecha:</span> {{ session.session_date | date: 'medium' }}</p>
+              </div>
+            }
+          </div>
+        </section>
+      }
+    </div>
+
+  </div>
+</div>
+  </div>
+
+<app-notifications></app-notifications>

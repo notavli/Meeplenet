@@ -1,0 +1,66 @@
+  <!-- Verificación de autenticación -->
+  @if (!userService.isLoggedIn()) {
+    <div class="text-center py-8">
+      <p class="text-lg font-semibold mb-4">Debes iniciar sesión para ver las noticias</p>
+      <button class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition" 
+              [routerLink]="'/login'">
+        Ir al login
+      </button>
+    </div>
+  } @else {
+    <!-- Contenido normal cuando está autenticado -->
+    <div class="flex justify-center">
+      <img src="images/web/logoBlog.png" alt="Logo Blog"
+        class="w-full max-w-xs md:max-w-sm lg:max-w-md h-auto object-contain mt-6" />
+    </div>
+
+    <div class="p-6 max-w-5xl mx-auto">
+      <h2 class="text-2xl font-bold text-[#777777] mb-3">Últimas Noticias</h2>
+
+      @if (isLoading) {
+        <app-loading></app-loading>
+      } @else if (newsService.news.length === 0) {
+        <div class="text-center text-gray-500">
+          No hay noticias por el momento.
+        </div>
+      } @else {
+        @for (news of newsService.news.slice().reverse(); track news.id) {
+          <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 p-6 mb-6 flex gap-6 border border-gray-100">
+            <!-- Imagen -->
+            <div class="flex-shrink-0">
+              <img [src]="news.image ? api_url + news.image : 'https://via.placeholder.com/200x120?text=Sin+imagen'"
+                alt="Imagen noticia" class="w-48 h-32 object-cover rounded-lg border border-gray-300 shadow-sm" />
+            </div>
+
+            <!-- Contenido -->
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-800 mb-2">{{ news.title }}</h3>
+
+              <!-- Contenedor para la fecha y los likes -->
+              <div class="flex items-center mb-2">
+                <p class="text-sm text-gray-500 mr-4">
+                  Publicado el {{ news.created_at | date: 'longDate' }}
+                </p>
+                <!-- Likes -->
+                <p class="text-sm text-gray-600">
+                  {{ news.likesCount }} Likes 👍
+                </p>
+              </div>
+
+              <p class="text-gray-700 text-base mb-4 max-h-19 overflow-hidden" [innerHTML]="news.body"></p>
+
+              <div class="flex items-center justify-between mt-4">
+                <a [routerLink]="['/news', news.id]" class="text-blue-600 hover:underline text-sm font-medium">
+                  Leer más →
+                </a>
+                <p class="text-sm text-gray-600">
+                  Escrito por <span class="font-semibold">{{ news.user.username }}</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  }
+

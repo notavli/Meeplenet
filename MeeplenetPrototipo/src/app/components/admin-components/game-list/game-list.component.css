@@ -1,0 +1,116 @@
+/* Estilo general para la tabla */
+.games-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-family: 'Arial', sans-serif;
+  color: #444;
+}
+
+/* Encabezados de la tabla */
+.games-table th {
+  background-color: #840b84; /* Azul grisáceo oscuro */
+  color: #ecf0f1; /* Gris muy claro */
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 600;
+}
+
+/* Filas de la tabla */
+.games-table td {
+  background-color: #f5f5f5; /* Gris muy claro */
+  padding: 10px 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Cambio de color cuando pasas el ratón sobre una fila */
+.games-table tr:hover {
+  background-color: #e0e0e0;
+}
+
+/* Primera columna (índice) */
+.games-table td:first-child {
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Estilo para la imagen de cada juego */
+.games-table img {
+  border-radius: 5px;
+  width: 45px;
+  height: auto;
+}
+
+/* Categoría estilizada */
+.games-table td:nth-child(8) {
+  text-transform: capitalize;
+  font-style: italic;
+}
+
+/* Alternar colores de filas */
+.games-table tr:nth-child(odd) {
+  background-color: #f0f0f0;
+}
+
+.games-table tr:nth-child(even) {
+  background-color: #ffffff;
+}
+
+/* Contenedor de botones */
+.button-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Botón eliminar */
+.btn-delete {
+  background-color: #a94442; /* Rojo oscuro apagado */
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-delete:hover {
+  background-color: #8b3a38;
+}
+
+/* Botón insertar */
+.btn-insert {
+  background-color: #840b84; 
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-insert:hover {
+  background-color: #b300ff;
+}
+
+/* Botón editar */
+.btn-edit {
+  background-color: #2c3e50; /* Azul oscuro apagado */
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-edit:hover {
+  background-color: #1f2b38;
+}
+

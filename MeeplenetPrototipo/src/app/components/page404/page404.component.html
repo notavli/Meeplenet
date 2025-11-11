@@ -1,0 +1,25 @@
+<div class="max-w-7xl w-full flex flex-col md:flex-row items-center gap-10">
+  <!-- Texto a la izquierda -->
+  <div class="flex-1 px-6 md:px-12">
+    <h1 class="text-4xl md:text-5xl font-bold text-[#777777] mb-4">¡Vaya! Página no encontrada</h1>
+    <p class="text-lg md:text-xl text-[#777777] mb-8">
+      Parece que esta página no existe o fue movida.<br />
+      ¿Quieres volver a la mesa?
+    </p>
+    <a 
+      routerLink="/home"
+      class="bg-[#77B9B2] hover:bg-[#5fa29b] text-white font-semibold py-3 px-6 rounded-2xl shadow-lg hover:scale-105 transition-transform duration-200 cursor-pointer"
+    >
+      Volver al inicio
+    </a>
+  </div>
+
+  <!-- Imagen a la derecha -->
+  <div class="flex-1">
+    <img 
+      src="images/web/404.png" 
+      alt="Meeple perdido" 
+      class="w-full max-w-xs md:max-w-sm lg:max-w-md h-auto object-contain mx-auto md:mx-0" 
+    />
+  </div>
+</div>

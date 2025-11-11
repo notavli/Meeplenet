@@ -1,0 +1,76 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+<div class="button-container">
+  @if (userService.isLoggedIn()) {
+    <button class="btn-insert" [routerLink]="'/publicarNoticia'">
+      ➕ Publicar Nueva Noticia
+    </button>
+  }
+</div>
+
+<div class="container mx-auto px-4 py-8">
+  @if (!userService.isLoggedIn()) {
+    <div class="text-center py-8 bg-white rounded-lg shadow-md p-6 max-w-2xl mx-auto">
+      <h3 class="text-xl font-bold text-gray-700 mb-4">Acceso restringido</h3>
+      <p class="text-gray-600 mb-6">Debes iniciar sesión para ver y gestionar las noticias</p>
+      <button 
+        class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+        [routerLink]="'/login'">
+        Iniciar sesión
+      </button>
+    </div>
+  } @else {
+    @if (isLoading) {
+      <div class="text-center">
+      </div>
+    } @else {
+      @if (newsService.news.length === 0) {
+        <div class="text-gray-600 text-center text-lg">
+          No hay noticias disponibles.
+        </div>
+      } @else {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          @for (news of newsService.news; track news.id) {
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-gray-200">
+              
+              <!-- Imagen de la noticia -->
+              @if (news.image) {
+                <img
+                  [src]="api_url + news.image"
+                  alt="Imagen destacada de la noticia"
+                  class="w-full h-48 object-cover rounded-lg mb-5 border border-gray-300"
+                />
+              }
+
+              <!-- Contenido textual -->
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">{{ news.title }}</h2>
+              <p class="text-gray-500 text-sm mb-2">
+                {{ news.created_at | date:'d \'de\' MMMM \'de\' y, HH:mm' : 'es' }}
+              </p>
+              <p class="text-gray-500 text-sm mb-1">Autor: {{ news.user.username }}</p>
+              <p class="text-gray-500 text-sm mb-4">Última vez editado por: {{ news.last_edited_user?.username }}</p>
+
+              <!-- Botones -->
+              <div class="flex flex-wrap gap-3 mt-4">
+                <a [routerLink]="'/newsLista/editar/' + news.id">
+                  <button
+                    class="px-5 py-2.5 bg-gray-800 hover:bg-gray-700 text-white text-sm font-medium rounded-xl shadow-md transition duration-300 ease-in-out"
+                  >
+                    ✏️ Editar
+                  </button>
+                </a>
+
+                <button
+                  (click)="deleteNews(news.id)"
+                  class="px-5 py-2.5 bg-red-500 hover:bg-red-400 text-white text-sm font-medium rounded-xl shadow-md transition duration-300 ease-in-out"
+                >
+                  🗑️ Eliminar
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+  }
+</div>

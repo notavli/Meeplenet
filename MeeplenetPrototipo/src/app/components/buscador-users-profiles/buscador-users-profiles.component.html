@@ -1,0 +1,43 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+<!-- Search engine container -->
+<div class="relative my-2 md:mt-8 ms-1 mb-8">
+  <!-- Search input -->
+  <input 
+    type="text" 
+    [(ngModel)]="searchTerm" 
+    (keyup)="searchUsers()" 
+    (keydown)="handleKeyDown($event)"
+    placeholder="Buscar amigos..."
+    class="px-3 py-1 w-[98%] rounded-md focus:outline-none text-sm text-gray-800 bg-white transition duration-200"
+  />
+  <!-- Loading message -->
+  @if (loading) {
+    <div class="absolute left-0 mt-1 ms-2 text-xs text-white">Buscando...</div>
+  }
+  <!-- Not match message -->
+  @if (!loading && searchResults.length === 0 && searchPerformed) {
+    <div class="absolute left-0 mt-1 ms-2 text-xs text-white">No se encontró "{{ searchTerm }}"</div>
+  }
+  <!-- Search result -->
+  @if (searchResults.length > 0) {
+    <div class="absolute bg-white shadow-md rounded-md mt-1 w-[98%] max-h-40 z-10">
+      <div class="max-h-40 rounded-md">
+        @for (user of searchResults; track $index) {
+          <a 
+            (keydown)="handleKeyDown($event)"
+            [routerLink]="'/perfil/' + user.id"
+            #item
+            tabindex="0"
+            (focus)="setSelectedIndex($index)"
+            [class.bg-[#E07F5C]]="$index === selectedIndex"
+            class="px-3 py-1 text-sm text-gray-700 hover:bg-[#E07F5C] focus:outline-none transition flex items-center space-x-2"
+          >
+            <img [src]="user.avatar" alt="{{ user.avatar }}" class="w-8 h-8 rounded-md object-cover" />
+            <span>{{ user.username }}</span>
+          </a>
+        }
+      </div>
+    </div>
+  }
+</div>

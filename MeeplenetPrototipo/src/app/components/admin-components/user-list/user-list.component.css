@@ -1,0 +1,112 @@
+/* Estilo general para la tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-family: 'Arial', sans-serif;
+    color: #444;
+  }
+  
+  /* Encabezados de la tabla */
+  th {
+    background-color: #840b84; /* Azul grisáceo oscuro */
+    color: #ecf0f1; /* Gris muy claro */
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+  }
+  
+  /* Filas de la tabla */
+  td {
+    background-color: #f5f5f5; /* Gris muy claro */
+    padding: 10px 12px;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  /* Cambio de color cuando pasas el ratón sobre una fila */
+  tr:hover {
+    background-color: #e0e0e0;
+  }
+  
+  /* Primera columna (índice) */
+  td:first-child {
+    text-align: center;
+    font-weight: bold;
+  }
+  
+  /* Estilo para la imagen de cada usuario */
+  img {
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+  }
+  
+  /* Alternar colores de filas */
+  tr:nth-child(odd) {
+    background-color: #f0f0f0;
+  }
+  
+  tr:nth-child(even) {
+    background-color: #ffffff;
+  }
+  
+  /* Botones de acción */
+  button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+  }
+  
+  /* Botón eliminar */
+  button.bg-red-500 {
+    background-color: #a94442; /* Rojo oscuro apagado */
+    color: #fff;
+  }
+  
+  button.bg-red-500:hover {
+    background-color: #8b3a38;
+  }
+  
+  /* Botón editar */
+  button.bg-blue-500 {
+    background-color: #2c3e50; /* Azul oscuro apagado */
+    color: white;
+  }
+  
+  button.bg-blue-500:hover {
+    background-color: #1f2b38;
+  }
+  
+  /* Contenedor de botones (para el caso de editar y eliminar) */
+  td button {
+    margin-right: 8px;
+  }
+  
+  /* Contenedor de botones */
+.button-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Botón insertar */
+.btn-insert {
+  background-color: #840b84; 
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-insert:hover {
+  background-color: #b300ff;
+}

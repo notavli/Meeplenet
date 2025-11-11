@@ -1,0 +1,28 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+<h2>EDITAR NOTICIA</h2>
+@if (isLoading) {
+  <div class="absolute bg-white w-full h-[300vh] z-[98]">
+    <app-loading></app-loading>
+  </div>
+} @else {
+  @if (userService.isLoggedIn()) {
+<!-- Input para el título -->
+<div class="mb-4">
+  <label for="title" class="block text-sm font-medium text-gray-700">Título de la noticia</label>
+  <input type="text" id="title" [(ngModel)]="title"
+    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" placeholder="Introduce el título" />
+</div>
+
+<!-- Editor de texto enriquecido escribir la noticia -->
+<div class="mb-6 top-0 z-50 bg-white">
+  <angular-editor [(ngModel)]="htmlContent" [config]="editorConfig" [placeholder]="'EDITAR NOTICIA'"
+    class="border border-gray-300 rounded-md shadow-sm"></angular-editor>
+</div>
+
+<button
+  class="mt-4 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold rounded-lg transition-colors duration-300 cursor-pointer"
+  (click)="updateNews()">Guardar cambios
+</button>
+  }
+}

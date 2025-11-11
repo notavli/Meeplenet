@@ -1,0 +1,130 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+<!-- Description: This component is used to create a new game. It contains a form with various input fields for the game details. The form is validated and the data is sent to the server when the form is submitted. -->
+<div class="edit-game-container"></div>
+  @if (isLoading) {
+    <div class="absolute bg-white w-full h-[300vh] z-[98]">
+      <app-loading></app-loading>
+    </div>
+  } @else {
+    @if (userService.isLoggedIn()) {
+      @if (selectedGame) {
+        <div class="game-details">
+          <h2>{{ selectedGame.name }}</h2>
+          <div class="game-image">
+            <img [src]="selectedGame.img" alt="{{ selectedGame.name }}" style="width: 200px; height: auto;">
+          </div>
+          <div class="game-info">
+            <p><strong>Jugadores:</strong> {{ selectedGame.min_player }} - {{ selectedGame.max_player }}</p>
+            <p><strong>Tiempo de Juego:</strong> {{ selectedGame.playingtime }} mins</p>
+            <p><strong>Rating:</strong> {{ selectedGame.rating }}</p>
+            <p><strong>Categoría:</strong> {{ selectedGame.category_id ? selectedGame.category_id : 'N/A' }}</p>
+          </div>
+        </div>
+
+        <form [formGroup]="updateForm" (ngSubmit)="updateGame()" class="space-y-4">
+          <!-- Campo name -->
+          <div class="form-group">
+            <label for="name" class="block text-sm font-medium text-gray-700">Nombre</label>
+            <input id="name" formControlName="name" type="text" 
+                   class="mt-1 block w-full p-2 border rounded-md shadow-sm">
+            
+            @if(updateForm.get('name')?.dirty && updateForm.get('name')?.invalid) {
+              @if(updateForm.get('name')?.errors?.['required']) {
+                <p class="mt-1 text-sm text-red-600">El nombre del juego es obligatorio.</p>
+              }
+              @if(updateForm.get('name')?.errors?.['maxlength']) {
+                <p class="mt-1 text-sm text-red-600">(Debe tener como máximo 255 caracteres)</p>
+              }
+            }
+          </div>
+          
+          <!-- Campo img -->
+          <div class="form-group">
+            <label for="img" class="block text-sm font-medium text-gray-700">URL de la imagen</label>
+            <input id="img" formControlName="img" type="text"
+                   class="mt-1 block w-full p-2 border rounded-md shadow-sm">
+          </div>
+          
+          <!-- Campo min_player -->
+          <div class="form-group">
+            <label for="min_player" class="block text-sm font-medium text-gray-700">Jugadores mínimos</label>
+            <input id="min_player" formControlName="min_player" type="number"
+                   class="mt-1 block w-full p-2 border rounded-md shadow-sm">
+            
+            @if(updateForm.get('min_player')?.dirty && updateForm.get('min_player')?.invalid) {
+              @if(updateForm.get('min_player')?.errors?.['required']) {
+                <p class="mt-1 text-sm text-red-600">Establece un mínimo de jugadores.</p>
+              }
+              @if(updateForm.get('min_player')?.errors?.['min']) {
+                <p class="mt-1 text-sm text-red-600">(Mínimo 1)</p>
+              }
+            }
+          </div>
+
+          <!-- Campo max_player -->
+          <div class="form-group">
+            <label for="max_player" class="block text-sm font-medium text-gray-700">Jugadores máximos</label>
+            <input id="max_player" formControlName="max_player" type="number"
+                   class="mt-1 block w-full p-2 border rounded-md shadow-sm">
+            
+            @if(updateForm.get('max_player')?.dirty && updateForm.get('max_player')?.invalid) {
+              @if(updateForm.get('max_player')?.errors?.['required']) {
+                <p class="mt-1 text-sm text-red-600">Establece un máximo de jugadores.</p>
+              }
+              @if(updateForm.get('max_player')?.errors?.['min']) {
+                <p class="mt-1 text-sm text-red-600">(Mínimo 1)</p>
+              }
+            }
+          </div>
+          
+          <!-- Campo playingtime -->
+          <div class="form-group">
+            <label for="playingtime" class="block text-sm font-medium text-gray-700">Tiempo de juego (minutos)</label>
+            <input id="playingtime" formControlName="playingtime" type="number"
+                   class="mt-1 block w-full p-2 border rounded-md shadow-sm">
+            
+            @if(updateForm.get('playingtime')?.dirty && updateForm.get('playingtime')?.invalid) {
+              @if(updateForm.get('playingtime')?.errors?.['required']) {
+                <p class="mt-1 text-sm text-red-600">Establece un tiempo de juego.</p>
+              }
+              @if(updateForm.get('playingtime')?.errors?.['min']) {
+                <p class="mt-1 text-sm text-red-600">(Mínimo 5 min)</p>
+              }
+            }
+          </div>
+          
+          <!-- Campo rating -->
+          <div class="form-group">
+            <label for="rating" class="block text-sm font-medium text-gray-700">Puntuación (0-10)</label>
+            <input id="rating" formControlName="rating" type="number" step="0.1"
+                   class="mt-1 block w-full p-2 border rounded-md shadow-sm">
+            
+            @if(updateForm.get('rating')?.dirty && updateForm.get('rating')?.invalid) {
+              @if(updateForm.get('rating')?.errors?.['required']) {
+                <p class="mt-1 text-sm text-red-600">Establece una puntuación.</p>
+              }
+              @if(updateForm.get('rating')?.errors?.['min']) {
+                <p class="mt-1 text-sm text-red-600">(Mínimo 0)</p>
+              }
+              @if(updateForm.get('rating')?.errors?.['max']) {
+                <p class="mt-1 text-sm text-red-600">(Máximo 10)</p>
+              }
+            }
+          </div>
+          
+          <!-- Campo category -->
+          <div class="form-group">
+            <label for="category_id" class="block text-sm font-medium text-gray-700">Categoría</label>
+            <input id="category_id" formControlName="category_id" type="text"
+                   class="mt-1 block w-full p-2 border rounded-md shadow-sm">
+          </div>
+          
+          <!-- Botón para enviar el formulario -->
+          <button type="submit" [disabled]="updateForm.invalid" 
+                  class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400">
+            Actualizar Juego
+          </button>
+        </form>
+      }}  @else {
+    }
+  }

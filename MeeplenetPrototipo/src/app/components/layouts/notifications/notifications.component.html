@@ -1,0 +1,15 @@
+<div
+  class="fixed bottom-4 right-4 p-4 rounded-lg shadow-lg font-bold text-white transition-all duration-150 ease-in-out transform z-[9999]"
+  [ngClass]="{
+    'bg-green-700/80': type === 'success',
+    'bg-red-700/80': type === 'error',
+    'bg-blue-700/80': type === 'info',
+    'translate-x-0': visible,
+    'translate-x-full': !visible,
+    'opacity-100': visible,
+    'opacity-0': !visible,
+    'pointer-events-none': !visible
+  }"
+>
+  {{ message }}
+</div>

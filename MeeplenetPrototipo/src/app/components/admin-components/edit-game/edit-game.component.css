@@ -1,0 +1,141 @@
+.edit-game-container {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  gap: 40px;
+}
+
+.game-details {
+  flex: 1;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+form {
+  flex: 1;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.game-image {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.game-image img {
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.game-info {
+  margin-bottom: 20px;
+}
+
+.game-info p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.edit-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.buttonSave, .buttonCancel, button[type="button"] {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.buttonSave {
+  background-color: #28a745;
+  color: white;
+  width: 100%;
+  margin: 1px;
+}
+
+.buttonSave:hover {
+  background-color: #218838;
+}
+
+.buttonCancel {
+  background-color: #dc3545;
+  color: white;
+}
+
+.buttonCancel:hover {
+  background-color: #c82333;
+}
+
+button[type="button"] {
+  background-color: #007bff;
+  color: white;
+  width: 100%;
+  margin-top: 20px;
+}
+
+button[type="button"]:hover {
+  background-color: #0069d9;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Estilos para el formulario */
+form div {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #555;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #80bdff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Estilo para dispositivos móviles */
+@media (max-width: 768px) {
+  .edit-game-container {
+    flex-direction: column;
+  }
+  
+  .game-details, form {
+    width: 100%;
+  }
+
+
+}

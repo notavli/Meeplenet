@@ -1,0 +1,219 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+<!-- Navbar Background -->
+<div class="fixed h-14 shadow-lg bg-[#FEEDE1] w-full z-[99]"></div>
+
+<!-- Navbar -->
+<nav class="grid grid-cols-[2fr_4fr_4fr] h-14 z-[99]">
+
+  <!-- Left Navigation Bar Controls -->
+  <div class="fixed w-2/3 md:w-1/3 left-0 p-2 flex z-[99]">
+
+    <!-- Sidenav Opener Controls -->
+    <input type="checkbox" id="dropside" class="peer hidden">
+    <label for="dropside" class="flex cursor-pointer px-4 rounded-md font-extrabold text-2xl text-[#478B85]">
+      
+      <!-- Sidenav Opener Image -->
+      <div>
+        <!-- Navbar Avatar -->
+        <img [src]="baseUrl + currentUser?.avatar" alt="user icon" class="w-8 h-8 rounded-full border-2 border-fuchsia-800">
+      </div>
+      
+    </label>
+
+    <!-- Sidenav Closer Controls -->
+    <label for="dropside" class="fixed inset-0 bg-transparent bg-blend-color-burn hidden peer-checked:block"></label>
+    <div class="fixed top-0 left-0 h-full w-50 md:w-75 bg-[#478B85] text-white transform -translate-x-full peer-checked:translate-x-0 transition-transform duration-300 ease-in-out">
+      <div class="relative">
+
+        <div class="absolute top-0 w-full">
+
+          <!-- Background image -->
+          <img src="images/web/stamp.png" alt="background image" class="absolute object-fill"> 
+        </div>
+
+        <!-- Sidenav Closer Button -->
+        <div class="h-5">
+          <label for="dropside" class="absolute top-2 right-2 z-30 bg-white text-[#478B85] font-semibold rounded-full p-3 w-5 h-5 text-center flex items-center justify-center cursor-pointer peer-checked:hidden">X</label>
+        </div>
+
+        <!-- User Info Block -->
+        <div class="w-40 md:w-60 mt-6 md:mt-15 md:p-5 md:pb-2 m-auto bg-gray-200/90 rounded-xl backdrop-brightness-200">    
+          <div class="flex p-2">
+
+            <!-- User Info Avatar -->
+              <img [src]="baseUrl + currentUser?.avatar" alt="user icon" class="w-6 h-6 md:w-8 md:h-8 rounded-full border border-fuchsia-800 m-1">
+
+              <!-- Username -->
+              <p class="m-auto text-nowrap text-[1rem] md:text-[1.3rem] font-bold text-[#478B85]">{{ currentUser?.username }}</p>
+          </div>
+
+          <!-- User Bio Container -->
+          <div class="pb-2 text-[10px] text-center text-wrap">
+
+            <!-- User Bio Text -->
+            <p class="font-semibold text-[0.6rem] md:text-[0.8rem] text-[#478B85]">{{ currentUser?.bio }}</p>
+            
+            <!-- Edit Profile Button -->
+            <div class="relative flex">
+              <a routerLink="editProfile" class="p-2 m-auto mt-2 md:mt-3 text-[0.8rem] text-[#478B85] font-semibold bg-white rounded-md hover:bg-[#478B85] hover:text-white transition-bg duration-400 ease-in-out">Editar perfil</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidenav Menú Links-->
+      <div class="relative mt-5">
+
+        <div class="space-y-2">
+          <div class="min-w-full">
+
+            <!-- Friends Searcher -->
+            <br>
+            <br>
+            <app-buscador-users-profiles></app-buscador-users-profiles>
+            
+          </div>
+
+          <!-- Links -->
+          <!-- Link Collection -->
+          <a routerLink="/colección" class="relative group block px-4 py-2 font-bold overflow-hidden text-white transition-all duration-150 ease-in-out md:text-2xl hover:text-2xl md:hover:text-3xl hover:text-[#478B85]">
+            <span class="absolute inset-0 bg-white transform -translate-x-full group-hover:translate-x-0 transition-transform duration-200 ease-in"></span>
+              <span class="relative flex items-center gap-2">
+                <svg class="w-6 h-6 md:w-8 md:h-8 transition-all duration-150 ease-in-out group-hover:w-8 group-hover:h-8 md:group-hover:w-10 md:group-hover:h-10" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" d="M6 2a2 2 0 0 0-2 2v15a3 3 0 0 0 3 3h12a1 1 0 1 0 0-2h-2v-2h2a1 1 0 0 0 1-1V4a2 2 0 0 0-2-2h-8v16h5v2H7a1 1 0 1 1 0-2h1V2H6Z" clip-rule="evenodd"/>
+                </svg>
+                Colección
+              </span>
+          </a>
+
+          <!-- Link Favourites -->
+          <a routerLink="/favoritos" class="relative group block px-4 py-2 font-bold overflow-hidden text-white transition-all duration-150 ease-in-out  md:text-2xl hover:text-2xl md:hover:text-3xl hover:text-[#478B85]">
+            <span class="absolute inset-0 bg-white transform -translate-x-full group-hover:translate-x-0 transition-transform duration-200 ease-in"></span>
+              <span class="relative flex items-center gap-2">
+                <svg class="w-6 h-6 md:w-8 md:h-8 transition-all duration-150 ease-in-out group-hover:w-8 group-hover:h-8 md:group-hover:w-10 md:group-hover:h-10" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M7.833 2c-.507 0-.98.216-1.318.576A1.92 1.92 0 0 0 6 3.89V21a1 1 0 0 0 1.625.78L12 18.28l4.375 3.5A1 1 0 0 0 18 21V3.889c0-.481-.178-.954-.515-1.313A1.808 1.808 0 0 0 16.167 2H7.833Z"/>
+                </svg>
+                Favoritos
+              </span>
+          </a>
+
+          <!-- Link Wishlist -->
+          <a routerLink="/deseados" class="relative group block px-4 py-2 font-bold overflow-hidden text-white transition-all duration-150 ease-in-out  md:text-2xl hover:text-2xl md:hover:text-3xl hover:text-[#478B85]">
+            <span class="absolute inset-0 bg-white transform -translate-x-full group-hover:translate-x-0 transition-transform duration-200 ease-in"></span>
+              <span class="relative flex items-center gap-2">
+                <svg class="w-6 h-6 md:w-8 md:h-8 transition-all duration-150 ease-in-out group-hover:w-8 group-hover:h-8 md:group-hover:w-10 md:group-hover:h-10" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M20 7h-.7c.229-.467.349-.98.351-1.5a3.5 3.5 0 0 0-3.5-3.5c-1.717 0-3.215 1.2-4.331 2.481C10.4 2.842 8.949 2 7.5 2A3.5 3.5 0 0 0 4 5.5c.003.52.123 1.033.351 1.5H4a2 2 0 0 0-2 2v2a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2Zm-9.942 0H7.5a1.5 1.5 0 0 1 0-3c.9 0 2 .754 3.092 2.122-.219.337-.392.635-.534.878Zm6.1 0h-3.742c.933-1.368 2.371-3 3.739-3a1.5 1.5 0 0 1 0 3h.003ZM13 14h-2v8h2v-8Zm-4 0H4v6a2 2 0 0 0 2 2h3v-8Zm6 0v8h3a2 2 0 0 0 2-2v-6h-5Z"/>
+                </svg>
+                Deseados
+              </span>
+          </a>
+          
+          <!-- Link Sessions -->
+          <a routerLink="/sessions" class="relative group block px-4 py-2 font-bold overflow-hidden text-white transition-all duration-150 ease-in-out md:text-2xl hover:text-2xl md:hover:text-3xl hover:text-[#478B85]">
+            <span class="absolute inset-0 bg-white transform -translate-x-full group-hover:translate-x-0 transition-transform duration-200 ease-in"></span>
+              <span class="relative flex items-center gap-2">
+                <svg class="w-6 h-6 md:w-8 md:h-8 transition-all duration-150 ease-in-out group-hover:w-8 group-hover:h-8 md:group-hover:w-10 md:group-hover:h-10" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" d="M5 5a1 1 0 0 0 1-1 1 1 0 1 1 2 0 1 1 0 0 0 1 1h1a1 1 0 0 0 1-1 1 1 0 1 1 2 0 1 1 0 0 0 1 1h1a1 1 0 0 0 1-1 1 1 0 1 1 2 0 1 1 0 0 0 1 1 2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a2 2 0 0 1 2-2ZM3 19v-7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm6.01-6a1 1 0 1 0-2 0 1 1 0 0 0 2 0Zm2 0a1 1 0 1 1 2 0 1 1 0 0 1-2 0Zm6 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0Zm-10 4a1 1 0 1 1 2 0 1 1 0 0 1-2 0Zm6 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0Zm2 0a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z" clip-rule="evenodd"/>
+                </svg>                
+                Sesiones
+              </span>
+          </a>
+          <!-- Link Notifications -->
+          <a routerLink="/notifications" class="relative group block px-4 py-2 font-bold overflow-hidden text-white transition-all duration-150 ease-in-out md:text-2xl hover:text-2xl md:hover:text-3xl hover:text-[#478B85]">
+            <span class="absolute inset-0 bg-white transform -translate-x-full group-hover:translate-x-0 transition-transform duration-200 ease-in"></span>
+            <span class="relative flex items-center gap-2">
+              <svg class="w-6 h-6 md:w-8 md:h-8 transition-all duration-150 ease-in-out group-hover:w-8 group-hover:h-8 md:group-hover:w-10 md:group-hover:h-10" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.133 12.632v-1.8a5.406 5.406 0 0 0-4.154-5.262.955.955 0 0 0 .021-.106V3.1a1 1 0 0 0-2 0v2.364a.955.955 0 0 0 .021.106 5.406 5.406 0 0 0-4.154 5.262v1.8C6.867 15.018 5 15.614 5 16.807 5 17.4 5 18 5.538 18h12.924C19 18 19 17.4 19 16.807c0-1.193-1.867-1.789-1.867-4.175ZM8.823 19a3.453 3.453 0 0 0 6.354 0H8.823Z"/>
+              </svg>
+              @if (unreadNotifications > 0) {
+                <sup>
+                  <span class="bg-red-500 text-white text-xs font-bold rounded-full h-3 w-3 flex items-center justify-center animate-pulse">
+                    {{ unreadNotifications > 9 ? '9+' : unreadNotifications }}
+                  </span>
+                </sup>
+              }
+              Notifications
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Web Logo -->
+    <a href="home" class="p-2">
+      <img src="images/web/MeeplenetLogo.png" alt="logo de meeplenet"
+      class="h-8">
+    </a>
+  </div>
+  
+  <!-- Expanded right navigation bar controls -->
+  <div class="fixed w-2/3 right-0 top-0 hidden md:block z-[99] ml-auto my-auto">
+    <div class="flex flex-row p-2 justify-end">
+      <a [routerLink]="'/miPerfil/' + currentUser?.id" class="text-[#478B85] font-medium hover:text-white hover:outline-2 duration-200 ease-in hover:bg-[#478B85] px-4 py-2 mx-2 rounded-md transition-all text-nowrap">
+        <span class="relative">{{ currentUser?.username || 'Mi perfil' }}</span>
+      </a>
+      <a routerLink="/juegos" class="text-[#478B85] font-medium hover:text-white hover:outline-2 duration-200 ease-in hover:bg-[#478B85] px-4 py-2 mx-2 rounded-md transition-all text-nowrap">
+        <span class="relative">Juegos</span>
+      </a>
+      <a routerLink="/editProfile" class="text-[#478B85] font-medium hover:text-white hover:outline-2 duration-200 ease-in hover:bg-[#478B85] px-4 py-2 mx-2 rounded-md transition-all text-nowrap">
+        <span class="relative">Editar Perfil</span>
+      </a>
+      <a routerLink="/blog" class="text-[#478B85] font-medium hover:text-white hover:outline-2 duration-200 ease-in hover:bg-[#478B85] px-4 py-2 mx-2 rounded-md transition-all text-nowrap">
+        <span class="relative">Blog</span>
+      </a>
+      <a (click)="logout()" class="text-[#478B85] font-medium hover:text-white hover:outline-2 duration-200 ease-in hover:bg-[#478B85] px-4 py-2 mx-2 rounded-md transition-all text-nowrap cursor-pointer">
+        <span class="relative">Sign Out</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Right Navigation Bar Controls -->
+  <div class="fixed md:hidden right-0 p-2 flex z-[99]">
+    <!-- Navbar Dropdown Menú -->
+    <div class="relative">
+
+      <!-- Dropdown Menú Controls -->
+      <input type="checkbox" id="dropdown" class="peer hidden">
+      
+      <label for="dropdown" class="flex cursor-pointer px-4 rounded-md ps-4 font-extrabold text-2xl text-[#478B85]">Menú 
+        
+        <!-- Dropdown Menú Arrow Image -->
+        <svg class="w-6 h-6 my-2 p-1" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 10">
+          <path d="M15.434 1.235A2 2 0 0 0 13.586 0H2.414A2 2 0 0 0 1 3.414L6.586 9a2 2 0 0 0 2.828 0L15 3.414a2 2 0 0 0 .434-2.179Z"/>
+        </svg>
+      </label>
+
+      <!-- Dropdown Menú Links -->
+      <label for="dropdown" class="fixed inset-0 bg-transparent bg-blend-color-burn hidden peer-checked:block"></label>
+
+      <!--  -->
+      <div class="absolute right-0 mt-2 w-48 bg-white border border-[#478B85] rounded-md shadow-lg opacity-0 invisible peer-checked:opacity-100 peer-checked:visible transition">
+        <a [routerLink]="'/miPerfil/' + currentUser?.id" class="relative group block px-4 py-2 font-bold overflow-hidden text-[#478B85] transition-all duration-450 ease-in-out hover:rounded-sm hover:text-2xl hover:text-white">
+          <span class="absolute inset-0 bg-[#478B85] transform translate-x-full group-hover:translate-x-0 transition-transform duration-200 ease-in-out"></span>
+          <span class="relative">{{ currentUser?.username || 'Your Profile' }}</span>
+        </a>
+
+        <a routerLink="/juegos" class="relative group block px-4 py-2 font-bold overflow-hidden text-[#478B85] transition-all duration-450 ease-in-out  hover:rounded-sm hover:text-2xl hover:text-white">
+          <span class="absolute inset-0 bg-[#478B85] transform translate-x-full group-hover:translate-x-0 transition-transform duration-200 ease-in-out"></span>
+          <span class="relative">Juegos</span>
+        </a>
+        
+        <a routerLink="/editProfile" class="relative group block px-4 py-2 font-bold overflow-hidden text-[#478B85] transition-all duration-450 ease-in-out  hover:rounded-sm hover:text-2xl hover:text-white">
+          <span class="absolute inset-0 bg-[#478B85] transform translate-x-full group-hover:translate-x-0 transition-transform duration-200 ease-in-out"></span>
+          <span class="relative">Editar Perfil</span>
+        </a>
+
+        <a routerLink="/blog" class="relative group block px-4 py-2 font-bold overflow-hidden text-[#478B85] transition-all duration-450 ease-in-out hover:rounded-sm hover:text-2xl hover:text-white cursor-pointer">
+          <span class="absolute inset-0 bg-[#478B85] transform translate-x-full group-hover:translate-x-0 transition-transform duration-200 ease-in-out"></span>
+          <span class="relative">Blog</span>
+        </a>
+
+        <a (click)="logout()" class="relative group block px-4 py-2 font-bold overflow-hidden text-[#478B85] transition-all duration-450 ease-in-out hover:rounded-sm hover:text-2xl hover:text-white cursor-pointer">
+          <span class="absolute inset-0 bg-[#478B85] transform translate-x-full group-hover:translate-x-0 transition-transform duration-200 ease-in-out"></span>
+          <span class="relative">Sign Out</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

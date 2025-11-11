@@ -1,0 +1,43 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+<!-- Loading component -->
+@if (isLoading) {
+  <div class="fixed top-0 left-0 w-full h-full bg-white z-[98] flex justify-center items-center">
+    <app-loading></app-loading>
+  </div>
+}
+
+<!-- Title -->
+<app-page-title [title]="'Deseados'"></app-page-title>
+
+<!-- Games finder -->
+<app-buscador-games type="user"></app-buscador-games>
+
+<!-- Games container -->
+<div class="grid grid-rows-[auto_auto]">
+  <div class="w-[90%] lg:w-[80%] m-auto my-5 justify-center">
+    @if (wishlist.length > 0) {
+    <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5 lg:gap-6">
+        @for (item of wishlist | paginate: { 
+          itemsPerPage: itemsPerPage, 
+          currentPage: currentPage, 
+        }; track $index) {
+          <app-games-suggestions [game]="item" ></app-games-suggestions>
+        }
+      </div>
+    } @else {
+      <app-empty-games></app-empty-games>
+    }
+
+    <!-- Button back to profile -->
+    <div class="w-full flex justify-center mt-6">
+      <a [routerLink]="'/miPerfil/' + currentUser?.id"
+        class="inline-block bg-[#E07F5C] hover:bg-[#478B85] text-white font-semibold py-2 px-4 rounded-2xl shadow-md transition duration-300">
+        Volver a mi perfil
+      </a>
+    </div>
+  </div>
+
+  <!-- Paginator -->
+  <pagination-controls (pageChange)="currentPage = $event" class="flex justify-end pe-[10%] pt-4 h-10"></pagination-controls>
+</div>

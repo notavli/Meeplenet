@@ -1,0 +1,100 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+@if (isLoading) {
+  <div class="absolute bg-white w-full h-[300vh] z-[98]">
+    <app-loading></app-loading>
+  </div>
+} @else {
+  @if (userService.isLoggedIn()) {
+<div class="container flex gap-8">
+  <!-- Ficha del usuario (Izquierda) -->
+  <div class="user-info w-1/2 p-4 border rounded-lg shadow-md bg-white">
+    <h3 class="text-2xl font-bold mb-4">{{ selectedUser.username }}</h3>
+    <div class="user-avatar mb-4">
+      <img [src]="baseUrl + selectedUser.avatar" alt="{{ selectedUser.avatar }}" class="w-24 h-24 object-cover rounded-full">
+
+    </div>
+    
+    <div class="user-details mb-4">
+      <p><strong>Email:</strong> {{ selectedUser.email }}</p>
+      <p><strong>Fecha de nacimiento:</strong> {{ selectedUser.birthday }}</p>
+      <p><strong>Bio:</strong> {{ selectedUser.bio }}</p>
+    </div>
+  </div>
+
+  <!-- Formulario de actualización (Derecha) -->
+  <div class="user-form w-1/2 p-4 border rounded-lg shadow-md bg-white">
+    <h3 class="text-2xl font-bold mb-4">Actualizar Usuario</h3>
+    <form [formGroup]="updateForm" (ngSubmit)="updateUser()">
+      <div class="mb-4">
+        <label for="username" class="block text-sm font-medium text-gray-700">Nombre de usuario</label>
+        <input type="text" id="username" formControlName="username" class="mt-1 block w-full p-2 border rounded-md shadow-sm" />
+
+        @if (updateForm.get('username')?.dirty && updateForm.get('username')?.invalid) {
+          @if (updateForm.get('username')?.errors?.['required']) {
+            <p class="text-red-300">El username es obligatorio.</p>
+          }
+          @if (updateForm.get('username')?.errors?.['maxlength']) {
+            <p class="text-red-300">(Máximo 255 caracteres)</p>
+          }
+          @if (updateForm.get('username')?.errors?.['pattern']) {
+            <p class="text-red-300">Carácteres no válidos (solo letras, números y guion bajo).</p>
+          }
+        }
+      </div>
+
+      <div class="mb-4">
+        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+        <input type="email" id="email" formControlName="email" class="mt-1 block w-full p-2 border rounded-md shadow-sm" />
+
+        @if (updateForm.get('email')?.dirty && updateForm.get('email')?.invalid) {
+          @if (updateForm.get('email')?.errors?.['required']) {
+            <p class="text-red-300">El email es obligatorio.</p>
+          }
+          @if (updateForm.get('email')?.errors?.['email']) {
+            <p class="text-red-300">El email no es válido.</p>
+          }
+          @if (updateForm.get('email')?.errors?.['maxlength']) {
+            <p class="text-red-300">(Máximo 255 caracteres)</p>
+          }
+        }
+      </div>
+
+      <div class="mb-4">
+        <label for="birthday" class="block text-sm font-medium text-gray-700">Fecha de nacimiento</label>
+        <input type="date" id="birthday" formControlName="birthday" class="mt-1 block w-full p-2 border rounded-md shadow-sm" />
+
+        @if (updateForm.get('birthday')?.dirty && updateForm.get('birthday')?.invalid) {
+          @if (updateForm.get('birthday')?.errors?.['required']) {
+            <p class="text-red-300">La fecha de nacimiento es obligatoria.</p>
+          }
+        }
+      </div>
+
+      <div class="mb-4">
+        <label for="bio" class="block text-sm font-medium text-gray-700">Bio</label>
+        <textarea id="bio" formControlName="bio" class="mt-1 block w-full p-2 border rounded-md shadow-sm"></textarea>
+
+        @if (updateForm.get('bio')?.dirty && updateForm.get('bio')?.errors?.['maxlength']) {
+          <p class="text-red-300">(Máximo 255 caracteres)</p>
+        }
+      </div>
+
+      <div class="mb-4">
+        <label for="avatar" class="block text-sm font-medium text-gray-700">Avatar URL</label>
+        <input type="text" id="avatar" formControlName="avatar" class="mt-1 block w-full p-2 border rounded-md shadow-sm" />
+
+        @if (updateForm.get('avatar')?.dirty && updateForm.get('avatar')?.invalid) {
+          @if (updateForm.get('avatar')?.errors?.['pattern']) {
+            <p class="text-red-300">Debe ser una URL válida de imagen (png, jpg, jpeg, gif, svg).</p>
+          }
+        }
+      </div>
+      <button type="submit" [disabled]="updateForm.invalid"> Actualizar Usuario</button>
+    </form>
+  </div>
+</div>
+  } @else {
+
+  }
+}

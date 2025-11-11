@@ -1,0 +1,136 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+<div class="grid place-items-center ">
+  <!-- Container -->
+  <div class="grid w-[90%] max-w-md md:max-w-2xl md:grid-cols-2 bg-white rounded-lg shadow-md overflow-hidden">
+    
+    <!-- Left Section: Registration Form -->
+    <div class="p-6 order-2 md:order-1">
+      <p class="text-2xl font-bold mb-6 text-center text-black">Registro</p>
+      
+      <!-- Form -->
+      <form [formGroup]="formregister" (ngSubmit)="onSubmit()">
+        <!-- Username Field -->
+        <div class="mb-4">
+          <input type="text" placeholder="Username" formControlName="username" name="username"
+            class="w-full px-4 py-2 border border-[#77B9B2] rounded focus:outline-none focus:border-[#77B9B2] placeholder-gray-400">
+          @if (this.formregister.get('username')?.dirty) {
+          @if (this.formregister.get('username')?.errors?.['required']) {
+          <p class="text-red-500">(El nombre no puede quedar vacío)</p>
+          }
+          @if (this.formregister.get('username')?.errors?.['minlength']) {
+          <p class="text-red-500">Debe tener como mínimo 5 letras</p>
+          }
+          @if (this.formregister.get('username')?.errors?.['pattern']) {
+          <p class="text-red-500">(Debe tener letras y espacios en blanco)</p>
+          }
+          }
+        </div>
+
+        <!-- Email Field -->
+        <div class="mb-4">
+          <input type="email" placeholder="Email" formControlName="email" name="email"
+            class="w-full px-4 py-2 border border-[#77B9B2] rounded focus:outline-none focus:border-[#77B9B2] placeholder-gray-400">
+          @if (this.formregister.get('email')?.dirty) {
+          @if (this.formregister.get('email')?.errors?.['required']) {
+          <p class="text-red-500">(El email no puede quedar vacío)</p>
+          }
+          @if (this.formregister.get('email')?.errors?.['email']) {
+          <p class="text-red-500">Debe ser un email válido</p>
+          }
+          }
+        </div>
+
+        <!-- Password Field -->
+        <div class="mb-4">
+          <input type="password" placeholder="Password" formControlName="password" name="password"
+            class="w-full px-4 py-2 border border-[#77B9B2] rounded focus:outline-none focus:border-[#77B9B2] placeholder-gray-400">
+          @if (this.formregister.get('password')?.dirty) {
+          @if (this.formregister.get('password')?.errors?.['required']) {
+          <p class="text-red-500">(La contraseña no puede quedar vacía)</p>
+          }
+          @if (this.formregister.get('password')?.errors?.['minlength']) {
+          <p class="text-red-500">Debe tener como mínimo 8 caracteres</p>
+          }
+          @if (this.formregister.get('password')?.errors?.['pattern']) {
+          <p class="text-red-500">(Debe contener letras, números y espacios en blanco)</p>
+          }
+          }
+        </div>
+
+        <!-- Confirm Password Field -->
+        <div class="mb-4">
+          <input type="password" placeholder="Confirm Password" (ngModelChange)="passwordMatchVerify()"
+            formControlName="repitpassword" name="repitpassword"
+            class="w-full px-4 py-2 border border-[#77B9B2] rounded focus:outline-none focus:border-[#77B9B2] placeholder-gray-400">
+          @if (this.formregister.get('repitpassword')?.dirty) {
+          @if (this.formregister.get('repitpassword')?.errors?.['required']) {
+          <p class="text-red-500">(Repetir contraseña no puede quedar vacío)</p>
+          }
+          @if (!passwordMatch) {
+          <p class="text-red-500">Las contraseñas no coinciden</p>
+          }
+          }
+        </div>
+
+        <!-- Date of Birth Field -->
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm font-medium mb-1">Fecha de Nacimiento</label>
+          <input type="date" formControlName="fechaNacimiento" name="fechaNacimiento"
+            class="w-full px-4 py-2 border border-[#77B9B2] rounded focus:outline-none focus:border-[#77B9B2] text-gray-400">
+          @if (this.formregister.get('fechaNacimiento')?.dirty) {
+          @if (this.formregister.get('fechaNacimiento')?.errors?.['required'] &&
+          this.formregister.get('fechaNacimiento')?.touched) {
+          <p class="text-red-500 text-sm mt-1">La fecha de nacimiento es requerida</p>
+          }
+          @if (!isAdult && this.formregister.get('fechaNacimiento')?.value) {
+          <p class="text-red-500 text-sm mt-1">Debes ser mayor de edad para registrarte</p>
+          }
+          }
+        </div>
+
+        <!-- Error Message Container -->
+        @if (errorMessage) {
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
+          <strong class="font-bold">Error:</strong>
+          <span class="block sm:inline">{{ errorMessage }}</span>
+        </div>
+        }
+
+        <!-- Submit Button -->
+        <button type="submit" [disabled]="formregister.invalid"
+          class="w-full bg-[#FFB089] text-white focus:outline-none py-2 rounded-md focus:bg-[#77B9B2] hover:bg-[#77B9B2] transition duration-300 ease-in-out cursor-pointer">
+          Registrarse
+        </button>
+      </form>
+    </div>
+
+    <!-- Right Section: Welcome Back -->
+    <div
+      class="bg-gradient-to-b from-[#65c8be] via-[#A7D7D3] to-[#578c87] text-white flex items-center justify-center p-6 order-1 md:order-2">
+      <div class="text-center">
+        <h1 class="text-4xl font-bold mb-4">Bienvenido a</h1>
+        <img src="images/web/logo2.png" alt="MeepleNet logo tipográfico"
+          class="w-full max-w-xs h-auto object-contain mb-6" />
+        <p class="text-xl mb-4">¿ya tienes una cuenta?</p>
+
+        <!-- Button Login -->
+        <div class="mb-4">
+          <a routerLink="/login"
+            class="block bg-white text-[#77B9B2] px-4 py-2 rounded-md hover:bg-[#FFB089] hover:text-white transition duration-300 ease-in-out mx-auto w-fit">
+            Login
+          </a>
+        </div>
+
+        <div>
+          <!-- Button back to home -->
+          <a routerLink="/home"
+            class="block bg-[#FFB089] hover:bg-[#77B9B2] text-white font-semibold py-2 px-4 rounded-2xl shadow-md transition duration-300 ease-in-out mx-auto w-fit">
+            ← Volver
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-notifications></app-notifications>

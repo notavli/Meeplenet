@@ -1,0 +1,57 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+@if (isLoading) {
+    <div class="absolute bg-white w-full h-[300vh] z-[98]">
+      <app-loading></app-loading>
+    </div>
+  } @else {
+    @if (userService.isLoggedIn()) {
+      <div class="button-container">
+          <button class="btn-insert" [routerLink]="'/crearUser'">
+            ➕ Añadir Nuevo Usuario
+          </button>
+      </div>
+    
+      <app-buscador-users></app-buscador-users>
+    
+      <table>
+          <thead>
+              <tr>
+
+                  <th>Id</th>
+                  <th>Username</th>
+                  <th>Email</th>
+                  <th>Bio</th>
+                  <th>Avatar</th>
+                  <th>Acciones</th>
+              </tr>
+          </thead>
+          <tbody>
+              @if (userService.users.length > 0) {
+                  @for (user of userService.users; track $index) {
+                      <tr>
+
+                          <td>{{ user.id }}</td>
+                          <td>{{ user.username }}</td>
+                          <td>{{ user.email }}</td>
+                          <td>{{ user.bio }}</td>
+                          <td>
+                              <img [src]="baseUrl+user.avatar" alt="{{ user.username }}" class="w-12 h-auto rounded-full">
+                          </td>
+                          <td>
+                              <button (click)="confirmDelete(user.id)">❌ Eliminar</button>
+                              <a [routerLink]="'/usuariosLista/editar/' + user.id" class="ml-2">
+                                  <button>✏️ Editar</button>
+                              </a>
+                          </td>
+                      </tr>
+                  }
+              } @else {
+                  <tr>
+                      <td colspan="7" class="text-center font-bold py-4 text-gray-600">No hay usuarios en la base de datos</td>
+                  </tr>
+              }
+          </tbody>
+      </table>
+    }
+  }

@@ -1,0 +1,46 @@
+<div class="news-page">
+  @if (isLoading) {
+    <div class="absolute bg-white w-full h-[300vh] z-[98]">
+      <app-loading></app-loading>
+    </div>
+  } @else {
+    @if (userService.isLoggedIn()) {
+  <div class="news-container">
+
+    @if (newsItem) {
+      <h1 class="news-title">{{ newsItem.title }}</h1>
+
+      <p class="news-date">
+        Publicado el {{ newsItem.created_at | date: 'longDate' }}
+      </p>
+
+      <div class="news-body" [innerHTML]="newsItem.body"></div>
+      
+      <p class="text-right text-sm text-gray-600 mt-4">Escrito por <span class="font-semibold">{{ newsItem.user.username }}</span></p>
+    } @else {
+      <p class="news-loading">Cargando noticia...</p>
+    }
+<!-- BOTONES LIKE con borde y cambio de color -->
+<div class="flex justify-start mt-4">
+  @if (likeStatus === 'not_liked') {
+    <button
+      (click)="likeNews()"
+      class="border-2 border-[#FFB089] text-[#FFB089] font-semibold px-4 py-2 rounded-xl transition-all duration-300 transform hover:scale-105 hover:border-[#77B9B2] hover:text-[#77B9B2] cursor-pointer"
+    >
+      👍 Me gusta
+    </button>
+  } @else if (likeStatus === 'liked') {
+    <button
+      (click)="unlikeNews()"
+      class="border-2 border-[#77B9B2] text-[#77B9B2] font-semibold px-4 py-2 rounded-xl transition-all duration-300 transform hover:scale-105 hover:border-[#FFB089] hover:text-[#FFB089] cursor-pointer"
+    >
+      👎 Ya no me gusta
+    </button>
+  }
+</div>
+
+  </div>
+}
+}
+</div>
+ 

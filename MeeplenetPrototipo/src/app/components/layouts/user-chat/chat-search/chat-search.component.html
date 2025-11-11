@@ -1,0 +1,75 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+<!-- Search engine container -->
+<div class="relative mt-2 mb-6">
+  <input 
+    type="text" 
+    [(ngModel)]="searchTerm" 
+    (keyup)="searchUsers()" 
+    (keydown)="handleKeyDown($event)"
+    placeholder="Buscar personas..."
+    class="ms-2 px-3 py-2 rounded-md focus:outline-none text-sm text-gray-800 bg-white transition duration-200"
+    [ngClass]="{
+      'w-[99%]': isExpanded(),
+      'w-[96%]': !isExpanded()
+    }"
+  />
+
+  <!-- Loading message -->
+  @if (loading) {
+    <div class="absolute ms-4 mt-1 text-xs text-gray-500">Buscando...</div>
+  }
+
+  <!-- Not match message -->
+  @if (!loading && searchResults.length === 0 && searchPerformed) {
+    <div class="absolute ms-4 mt-1 text-xs text-red-500">No se encontró "{{ searchTerm }}"</div>
+  }
+
+  <!-- Search result -->
+  @if (searchResults.length > 0) {
+    <div 
+    [ngClass]="{
+      'w-[98%]': isExpanded(),
+      'w-[96%]': !isExpanded()
+    }"
+    class="absolute mt-1 ms-2 z-[1000]">
+    <div class="flex flex-col bg-white shadow-md rounded-md max-h-40 overflow-hidden border-2 border-[#478B85]">
+      <div class="overflow-y-auto">
+        @for (user of searchResults; track user.id) {
+          <div (keydown)="handleKeyDown($event)"
+            #item
+            tabindex="0"
+            (focus)="setSelectedIndex($index)"
+            [class.bg-[#E07F5C]]="$index === selectedIndex"
+            (click)="selected(user)" class="focus:outline-none relative flex items-center justify-between w-full my-2 z-[1000] cursor-default">
+            <div class="flex items-center space-x-2">
+              <img 
+                [src]="user.avatar" 
+                alt="{{ user.avatar }}" 
+                class="w-8 h-8 mx-1 rounded-full object-cover" />
+              <span>{{ user.username }}</span>
+            </div>
+          
+            <div class="flex items-center space-x-1 me-2">
+              @if (user.id !== undefined) {
+                <p class="text-xs text-gray-600">
+                  {{ isOnline(user.id) ? 'Activo' : 'Offline' }}
+                </p>
+                <div 
+                  [ngClass]="{
+                    'w-2 h-2 rounded-full': true,
+                    'bg-green-700': isOnline(user.id),
+                    'bg-red-700': !isOnline(user.id)
+                  }">
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+  
+
+  }
+</div>

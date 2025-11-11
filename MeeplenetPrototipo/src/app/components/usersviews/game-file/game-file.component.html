@@ -1,0 +1,266 @@
+@if (isLoading) {
+<div class="fixed top-0 left-0 w-full h-full bg-white z-[98] flex justify-center items-center">
+  <app-loading></app-loading>
+</div>
+}
+
+<div class="w-full min-h-screen">
+  <!-- Game sheet container -->
+  <div
+    class="w-[90%] md:w-[80%] lg:w-[60%] xl:w-[50%] 2xl:w-[40%] p-6 md:p-10 mx-auto my-5 grid grid-cols-2 grid-rows-[auto_auto] justify-center items-center rounded-md shadow-lg bg-gray-200/60">
+    @if (game) {
+    <!-- Image and title container -->
+    <div class="m-2">
+      <!-- Game image -->
+      <img src="{{ game.img }}" alt="{{ game.name }}" class="mx-auto">
+      <!-- Game title -->
+      <p class="text-center font-medium"><i>{{ game.name }}</i></p>
+    </div>
+    <!-- Game details container -->
+    <div class="grid grid-rows-4 m-2">
+      <!-- Number of players -->
+      <div class="flex sm:m-1">
+        <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+          fill="currentColor" viewBox="0 0 24 24">
+          <path fill-rule="evenodd"
+            d="M12 6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm-1.5 8a4 4 0 0 0-4 4 2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-3Zm6.82-3.096a5.51 5.51 0 0 0-2.797-6.293 3.5 3.5 0 1 1 2.796 6.292ZM19.5 18h.5a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-1.1a5.503 5.503 0 0 1-.471.762A5.998 5.998 0 0 1 19.5 18ZM4 7.5a3.5 3.5 0 0 1 5.477-2.889 5.5 5.5 0 0 0-2.796 6.293A3.501 3.501 0 0 1 4 7.5ZM7.1 12H6a4 4 0 0 0-4 4 2 2 0 0 0 2 2h.5a5.998 5.998 0 0 1 3.071-5.238A5.505 5.505 0 0 1 7.1 12Z"
+            clip-rule="evenodd" />
+        </svg>
+        <p class="ps-2">{{ game.min_player + ' - ' + game.max_player }}</p>
+      </div>
+      <!-- Playing time -->
+      <div class=" flex sm:m-1">
+        <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+          fill="currentColor" viewBox="0 0 24 24">
+          <path fill-rule="evenodd"
+            d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12Zm11-4a1 1 0 1 0-2 0v4a1 1 0 0 0 .293.707l3 3a1 1 0 0 0 1.414-1.414L13 11.586V8Z"
+            clip-rule="evenodd" />
+        </svg>
+        <p class="ps-2">{{ game.playingtime + ' mins'}}</p>
+      </div>
+      <!-- Rating -->
+      <div class="flex sm:m-1">
+        <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+          fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+        </svg>
+        <p class="ps-2">{{ game.rating }}</p>
+      </div>
+      <!-- Category -->
+      <div class="flex sm:m-1">
+        <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+          fill="currentColor" viewBox="0 0 24 24">
+          <path fill-rule="evenodd"
+            d="M3 6a2 2 0 0 1 2-2h5.532a2 2 0 0 1 1.536.72l1.9 2.28H3V6Zm0 3v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9H3Z"
+            clip-rule="evenodd" />
+        </svg>
+        <p class="ps-2">{{ game.category_name }}</p>
+      </div>
+<br>
+<br>
+
+     <button (click)="openRecommendationModal(game.id, game.name)"
+  class="border-2 border-[#4f8b85] bg-transparent text-[#4f8b85] px-6 py-2 rounded-md shadow-md
+  hover:border-[#d3704d] hover:text-[#d3704d] transition-colors duration-300
+  cursor-pointer select-none flex items-center justify-center gap-2"
+  [disabled]="recommendLoading">
+
+  @if (recommendLoading) {
+    <div class="flex items-center justify-center">
+      <div class="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
+    </div>
+  }
+  @else {
+    <div class="flex items-center gap-2">
+      <p class="hidden md:block font-bold text-current">Recomendar</p>
+      <svg class="w-6 h-6 text-current" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(0 512) scale(0.1 -0.1)" fill="currentColor">
+          <path d="M2798 4775 c-50 -18 -95 -53 -119 -91 -18 -30 -19 -35 -4 -95 9 -35
+            19 -122 22 -194 18 -427 -181 -937 -613 -1565 -174 -253 -190 -271 -298 -335
+            -52 -30 -140 -78 -195 -106 l-101 -51 2 -816 3 -817 120 -62 c225 -116 517
+            -230 690 -268 75 -17 147 -18 1112 -12 1153 7 1053 0 1141 80 116 108 137 292
+            48 424 -30 44 -33 92 -8 123 14 17 35 25 80 31 79 11 130 37 176 91 36 42 66
+            118 66 168 0 62 -31 132 -81 181 -61 62 -72 83 -64 120 8 38 56 69 106 69 46
+            0 131 43 165 83 45 53 68 115 67 182 -2 105 -58 191 -156 238 -64 30 -81 49
+            -81 92 0 40 15 60 66 86 91 47 164 156 175 264 12 111 -46 238 -139 305 -84
+            61 -72 60 -860 60 l-719 0 -24 25 c-31 30 -32 61 -5 213 10 61 26 185 36 275
+            22 213 15 546 -14 687 -62 300 -193 498 -396 600 -66 34 -134 39 -198 15z" />
+          <path d="M86 2617 c-25 -14 -48 -39 -63 -66 l-23 -44 0 -1022 0 -1022 23 -43
+            c16 -30 37 -51 67 -67 l43 -23 594 0 593 0 0 1155 0 1155 -597 0 -598 0 -39
+            -23z m526 -189 c52 -22 122 -91 143 -142 43 -102 24 -212 -50 -294 -61 -68
+            -121 -96 -205 -96 -163 1 -280 118 -280 279 0 208 197 335 392 253z" />
+        </g>
+      </svg>
+    </div>
+  }
+</button>
+
+
+
+    </div>
+    <!-- Users list icon container --->
+    <div class="flex flex-row m-2 col-span-2 row-span-1 text-center justify-around items-center gap-4">
+
+      <!-- Collection icon-->
+     <button (click)="addOrRemoveFromCollection(game.id)"
+  class="cursor-pointer border-2 p-2 rounded-md shadow-lg hover:scale-115 duration-100 ease-in-out active:scale-100 min-w-[120px] max-w-[160px]"
+  [ngClass]="collectionAdded ? 'border-green-700' : 'border-red-700'" [disabled]="collectionLoading">
+
+  @if (collectionLoading) {
+    <div class="flex flex-row items-center justify-center">
+      <div [ngClass]="collectionAdded ? 'border-green-700' : 'border-red-700'"
+        class="w-5 h-5 border-2 border-t-transparent rounded-full animate-spin"></div>
+    </div>
+  }
+  @else {
+    <div class="flex flex-row items-center justify-center gap-2">
+      <p class="hidden md:block font-bold"
+         [ngClass]="collectionAdded ? 'text-green-700' : 'text-red-700'">
+         {{ collectionAdded ? '➖ Colección' : '➕ Colección' }}
+      </p>
+      <svg class="w-6 h-6"
+           [ngClass]="collectionAdded ? 'text-green-700' : 'text-red-700'"
+           xmlns="http://www.w3.org/2000/svg"
+           fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M5 19V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v13H7a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12M9 3v14m7 0v4"/>
+      </svg>
+    </div>
+  }
+</button>
+
+      <!-- Favouritos icon -->
+      <button (click)="addOrRemoveFromFavourites(game.id)"
+  class="cursor-pointer border-2 p-2 rounded-md shadow-lg hover:scale-115 duration-100 ease-in-out active:scale-100"
+  [ngClass]="favouritesAdded ? 'border-green-700' : 'border-red-700'" [disabled]="favouritesLoading">
+  
+  @if (favouritesLoading) {
+    <div class="flex flex-row items-center justify-center gap-2">
+      <div [ngClass]="favouritesAdded ? 'border-green-700' : 'border-red-700'"
+        class="w-5 h-5 border-2 border-t-transparent rounded-full animate-spin"></div>
+    </div>
+  }
+  @else {
+    <div class="flex flex-row items-center justify-center gap-2">
+      <p class="hidden md:block font-bold" [ngClass]="favouritesAdded ? 'text-green-700' : 'text-red-700'">
+        {{ favouritesAdded ? '➖ Favoritos' : '➕ Favoritos' }}
+      </p>
+      <svg class="w-6 h-6" [ngClass]="favouritesAdded ? 'text-green-700' : 'text-red-700'" aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="m17 21-5-4-5 4V3.889a.92.92 0 0 1 .244-.629.808.808 0 0 1 .59-.26h8.333a.81.81 0 0 1 .589.26.92.92 0 0 1 .244.63V21Z" />
+      </svg>
+    </div>
+  }
+</button>
+
+
+
+      <!-- Modal para recomendar el juego -->
+      @if (followersAndFollowing) {
+      <div class="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-[99]">
+        <div class="bg-white p-6 rounded-lg max-w-md w-full">
+          <h3 class="text-xl font-bold mb-4">Recomendar juego</h3>
+          <div class="mb-4">
+            <label class="block mb-2">Juego seleccionado:</label>
+            <div class="p-2 border rounded bg-gray-100">
+              {{ selectedGameName }}
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="block mb-2">Para:</label>
+            <select [(ngModel)]="selectedReceiverId" class="w-full p-2 border rounded" required>
+              <option value="" disabled>Selecciona un contacto</option>
+              <optgroup label="Siguiendo">
+                @for (user of followersAndFollowing?.seguidos || []; track user.id) {
+                <option [value]="user.id">{{ user.name || user.email }}</option>
+                }
+              </optgroup>
+              <optgroup label="Seguidores">
+                @for (user of followersAndFollowing?.seguidores || []; track user.id) {
+                <option [value]="user.id">{{ user.name || user.email }}</option>
+                }
+              </optgroup>
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="block mb-2">Mensaje (opcional):</label>
+            <textarea [(ngModel)]="recommendationMessage" class="w-full p-2 border rounded"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button (click)="closeModal()" class="px-4 py-2 bg-gray-300 rounded">Cancelar</button>
+            <button (click)="sendRecommendation()" [disabled]="!selectedReceiverId || recommendLoading"
+              class="px-4 py-2 bg-blue-600 text-white rounded disabled:bg-blue-300">
+              @if (recommendLoading) {
+              <span>Enviando...</span>
+              } @else {
+              <span>Enviar</span>
+              }
+            </button>
+          </div>
+        </div>
+      </div>
+      }
+
+
+      <!-- Wishlist icon -->
+     <button (click)="addOrRemoveFromWishlist(game.id)"
+  class="cursor-pointer border-2 p-2 rounded-md shadow-lg hover:scale-115 duration-100 ease-in-out active:scale-100"
+  [ngClass]="wishlistAdded ? 'border-green-700' : 'border-red-700'" [disabled]="wishlistLoading">
+  
+  @if (wishlistLoading) {
+    <div class="flex flex-row items-center justify-center gap-2">
+      <div [ngClass]="wishlistAdded ? 'border-green-700' : 'border-red-700'"
+        class="w-5 h-5 border-2 border-t-transparent rounded-full animate-spin"></div>
+    </div>
+  }
+  @else {
+    <div class="flex flex-row items-center gap-2">
+      <p class="hidden md:block font-bold" [ngClass]="wishlistAdded ? 'text-green-700' : 'text-red-700'">
+        {{ wishlistAdded ? '➖ Lista de deseados' : '➕ Lista de deseados' }}
+      </p>
+      <svg class="w-6 h-6" [ngClass]="wishlistAdded ? 'text-green-700' : 'text-red-700'" aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M10 21v-9m3-4H7.5a2.5 2.5 0 1 1 0-5c1.5 0 2.875 1.25 3.875 2.5M14 21v-9m-9 0h14v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8ZM4 8h16a1 1 0 0 1 1 1v3H3V9a1 1 0 0 1 1-1Zm12.155-5c-3 0-5.5 5-5.5 5h5.5a2.5 2.5 0 0 0 0-5Z" />
+      </svg>
+    </div>
+  }
+</button>
+
+    </div>
+    }
+  </div>
+  <hr class="w-[80%] border border-[#77B9B2] mx-auto">
+
+  <!-- Suggestions section -->
+  <h3 class="text-2xl text-center font-bold py-4" style="color: #d3704d;">
+  También te puede interesar
+</h3>
+
+  <div class="grid grid-rows-2">
+    <div class="w-[90%] m-auto justify-center flex flex-row flex-wrap gap-6">
+      @if (suggestions && suggestions.length > 0) {
+      @for (item of suggestions | paginate: {
+      itemsPerPage: itemsPerPage,
+      currentPage: currentPage,
+      }; track $index ) {
+      <app-games-suggestions [game]="item"></app-games-suggestions>
+      }
+      }
+    </div>
+    <pagination-controls (pageChange)="currentPage = $event"
+      class="flex justify-end pe-[10%] pt-4"></pagination-controls>
+  </div>
+  <app-notifications></app-notifications>
+
+
+  @if (game) {
+  <app-review-form [gameId]="game.id"></app-review-form>
+
+  <app-games-reviews [gameId]="game.id"></app-games-reviews>
+  }
+
+
+</div>

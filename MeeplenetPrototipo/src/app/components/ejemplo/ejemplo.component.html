@@ -1,0 +1,171 @@
+<div class="my-2 grid grid-cols-3 place-items-center">
+  <div>
+    <button (click)="setActiveTab('colección')" class="flex items-center text-center cursor-pointer">
+      <h3 class="hidden md:block text-center m-2 text-[#478B85] font-bold text-[1.8rem]">Colecció</h3>
+      <svg class="w-6 h-6 transition-all duration-50 ease-in-out group-hover:w-8 group-hover:h-8 text-[#478B85]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M6 2a2 2 0 0 0-2 2v15a3 3 0 0 0 3 3h12a1 1 0 1 0 0-2h-2v-2h2a1 1 0 0 0 1-1V4a2 2 0 0 0-2-2h-8v16h5v2H7a1 1 0 1 1 0-2h1V2H6Z" clip-rule="evenodd"/>
+      </svg>
+    </button>
+  </div>
+  <div>
+    <button (click)="setActiveTab('favoritos')" class="flex items-center text-center cursor-pointer">
+      <h3 class="hidden md:block text-center m-2 text-[#478B85] font-bold text-[1.8rem]">Favorito</h3>
+      <svg class="w-6 h-6 transition-all duration-50 ease-in-out group-hover:w-8 group-hover:h-8 text-[#478B85]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M7.833 2c-.507 0-.98.216-1.318.576A1.92 1.92 0 0 0 6 3.89V21a1 1 0 0 0 1.625.78L12 18.28l4.375 3.5A1 1 0 0 0 18 21V3.889c0-.481-.178-.954-.515-1.313A1.808 1.808 0 0 0 16.167 2H7.833Z"/>
+      </svg>
+    </button>
+  </div>
+  <div>
+    <button (click)="setActiveTab('deseados')" class="flex items-center text-center cursor-pointer">
+      <h3 class="hidden md:block text-center m-2 text-[#478B85] font-bold text-[1.8rem]">Deseados</h3>
+      <svg class="w-6 h-6 transition-all duration-50 ease-in-out group-hover:w-8 group-hover:h-8 text-[#478B85]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M20 7h-.7c.229-.467.349-.98.351-1.5a3.5 3.5 0 0 0-3.5-3.5c-1.717 0-3.215 1.2-4.331 2.481C10.4 2.842 8.949 2 7.5 2A3.5 3.5 0 0 0 4 5.5c.003.52.123 1.033.351 1.5H4a2 2 0 0 0-2 2v2a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2Zm-9.942 0H7.5a1.5 1.5 0 0 1 0-3c.9 0 2 .754 3.092 2.122-.219.337-.392.635-.534.878Zm6.1 0h-3.742c.933-1.368 2.371-3 3.739-3a1.5 1.5 0 0 1 0 3h.003ZM13 14h-2v8h2v-8Zm-4 0H4v6a2 2 0 0 0 2 2h3v-8Zm6 0v8h3a2 2 0 0 0 2-2v-6h-5Z"/>
+      </svg>
+    </button>
+  </div>
+</div>
+<hr
+    class="absolute w-1/3 transition-transform duration-500 ease-in-out text-[#478B85]/80"
+    [ngClass]="{
+      'translate-x-0': activeTab === 'colección',
+      'translate-x-[100%]': activeTab === 'favoritos',
+      'translate-x-[200%]': activeTab === 'deseados',
+    }"
+  />
+
+@if (activeTab === 'colección') {
+<div [ngClass]="{
+    'block': activeTab === 'colección',
+    'hidden': activeTab !== 'colección'
+  }"
+        class="min-h-[20vh]"
+>
+  <p class="p-4 text-center">
+    <a routerLink="/{{ activeTab }}" class="my-2 text-[#478B85] md:text-[1.4rem] font-semibold"><i>Ver {{activeTab}}</i></a>
+  </p>
+  <div 
+    class="w-[80%] mx-[10%] grid grid-cols-3 gap-x-5 place-items-center"      
+  >
+  @if (top3collection.length > 0) {
+    @for (game of top3collection; track $index){
+      <div class="hover:scale-110 duration-300 ease-in-out">
+        <a [routerLink]="'/fichaDelJuego/' + game.id" class="text-[#478B85] text-[0.8rem] md:text-[1rem]">
+          <div class="w-[6rem] h-[6rem] sm:w-[8rem] sm:h-[8rem] md:w-[10rem] md:h-[10rem] aspect-[1/1] overflow-hidden">
+            <img src="{{ game.img }}" alt="{{ game.name }}" class="w-full h-full object-cover border-2 border-[#478B85] rounded-lg">
+          </div>        
+          <div class="flex">
+            @for (stars of getRatingStars(game.rating); track $index) {                
+              <svg class="w-2 h-2 sm:w-3 sm:h-3 md:w-4 md:h-4 text-yellow-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+              </svg>
+            }
+          </div>
+          <i>{{ game.name }}</i>
+        </a>
+      </div>
+    }
+  }@else {
+    <div></div>
+    <div class="min-h-[20vh]">
+      <a routerLink="/juegos" class="flex flex-row justify-center text-nowrap text-[#478B85] text-[.8rem] md:text-[1rem]">Agregar juegos
+        <svg class="my-auto mx-2 w-4 h-4 text-[#478B85]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5"/>
+        </svg>         
+      </a>
+    </div>
+    <div></div>
+  }
+  </div>
+</div>
+}
+@else if (activeTab === 'favoritos') {
+<div [ngClass]="{
+    'block': activeTab === 'favoritos',
+    'hidden': activeTab !== 'favoritos'
+  }"
+        class="min-h-[20vh]"
+>
+  <h4 class="p-4 text-center">
+    <a routerLink="/{{ activeTab }}" class="my-2 text-[#478B85] md:text-[1.4rem] font-semibold"><i>Ver {{activeTab}}</i></a>
+  </h4>
+  <div 
+    class="w-[80%] mx-[10%] grid grid-cols-3 gap-x-5 place-items-center"      
+  >
+  @if (top3favourites.length > 0) {
+    @for (game of top3favourites; track $index){
+      <div class="hover:scale-110 duration-300 ease-in-out">
+        <a [routerLink]="'/fichaDelJuego/' + game.id" class="text-[#478B85] text-[0.8rem] md:text-[1rem]">
+          <div class="w-[6rem] h-[6rem] sm:w-[8rem] sm:h-[8rem] md:w-[10rem] md:h-[10rem] aspect-[1/1] overflow-hidden">
+            <img src="{{ game.img }}" alt="{{ game.name }}" class="w-full h-full object-cover border-2 border-[#478B85] rounded-lg">
+          </div>        
+          <div class="flex">
+            @for (stars of getRatingStars(game.rating); track $index) {                
+              <svg class="w-2 h-2 sm:w-3 sm:h-3 md:w-4 md:h-4 text-yellow-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+              </svg>
+            }
+          </div>
+          <i>{{ game.name }}</i>
+        </a>
+      </div>
+    }
+  }@else {
+    <div></div>
+    <div class="min-h-[20vh]">
+      <a routerLink="/juegos" class="flex flex-row justify-center text-nowrap text-[#478B85] text-[.8rem] md:text-[1rem]">Agregar juegos
+        <svg class="my-auto mx-2 w-4 h-4 text-[#478B85]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5"/>
+        </svg>         
+      </a>
+    </div>
+    <div></div>
+  }
+  </div>
+</div>
+}
+@else if (activeTab === 'deseados') {
+<div [ngClass]="{
+    'block': activeTab === 'deseados',
+    'hidden': activeTab !== 'deseados'
+  }"
+        class="min-h-[20vh]"
+>
+  <h4 class="p-4 text-center">
+    <a routerLink="/{{ activeTab }}" class="my-2 text-[#478B85] md:text-[1.4rem] font-semibold"><i>Ver {{activeTab}}</i></a>
+  </h4>
+  <div 
+    class="w-[80%] mx-[10%] grid grid-cols-3 gap-x-5 place-items-center"      
+  >
+  @if (top3wishlist.length > 0) {
+    @for (game of top3wishlist; track $index){
+      <div class="hover:scale-110 duration-300 ease-in-out">
+        <a [routerLink]="'/fichaDelJuego/' + game.id" class="text-[#478B85] text-[0.8rem] md:text-[1rem]">
+          <div class="w-[6rem] h-[6rem] sm:w-[8rem] sm:h-[8rem] md:w-[10rem] md:h-[10rem] aspect-[1/1] overflow-hidden">
+            <img src="{{ game.img }}" alt="{{ game.name }}" class="w-full h-full object-cover border-2 border-[#478B85] rounded-lg">
+          </div>        
+          <div class="flex">
+            @for (stars of getRatingStars(game.rating); track $index) {                
+              <svg class="w-2 h-2 sm:w-3 sm:h-3 md:w-4 md:h-4 text-yellow-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+              </svg>
+            }
+          </div>
+          <i>{{ game.name }}</i>
+        </a>
+      </div>
+    }
+  }@else {
+    <div></div>
+    <div class="min-h-[20vh]">
+      <a routerLink="/juegos" class="flex flex-row justify-center text-nowrap text-[#478B85] text-[.8rem] md:text-[1rem]">Agregar juegos
+        <svg class="my-auto mx-2 w-4 h-4 text-[#478B85]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5"/>
+        </svg>         
+      </a>
+    </div>
+    <div></div>
+  }
+  </div>
+</div>
+}
+

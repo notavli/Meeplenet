@@ -1,0 +1,81 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+@if (hide_chat) {
+  <!-- Hidden chat block -->
+  <div class="flex w-10 h-10 fixed bottom-6 right-6 bg-[#478B85] rounded-full cursor-pointer z-[99]" (click)="hideChat()">
+    <svg class="w-6 h-6 m-auto text-white hover:scale-110" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17h6l3 3v-3h2V9h-2M4 4h11v8H9l-3 3v-3H4V4Z"/>
+    </svg>
+    @if (unreadNotifications > 0) {
+      <sup>
+        <span class="absolute bg-red-500 text-white font-bold rounded-full h-3 w-3 flex items-center justify-center animate-pulse">
+          {{ unreadNotifications > 9 ? '9+' : unreadNotifications }}
+        </span>
+      </sup>
+    }
+  </div>
+} @else if (!hide_chat) {
+  <!-- Visible chat block -->
+  <div 
+    (mousedown)="!isExpanded() && startDrag($event)"
+    #draggableBox 
+    class="p-2 bg-[#478B85]/90 rounded-md z-[99]"
+    [class]="getChatBoxClasses()"
+  >
+  <div class="grid grid-cols-2 ">
+    <div class="flex justify-start m-2 items-center">
+      @if (selectedUser && selectedUser.id != undefined) {
+        <img src="{{ selectedUser.avatar }}" alt=""
+            [ngClass]="{
+              'w-4 h-4': !isExpanded(),
+              'w-6 h-6': isExpanded()
+            }"
+            class="rounded-full">
+        <p class="ps-2 text-white">{{ selectedUser.username }}</p>
+        <div class="ms-1"
+            [ngClass]="{
+              'w-2 h-2 rounded-full': true,
+              'bg-green-700': isOnline(selectedUser.id),
+              'bg-red-700': !isOnline(selectedUser.id)
+            }">
+        </div>
+      }
+    </div>
+    <!-- Chat visibility controls -->
+    <div class="flex justify-end m-2">
+      <div   (click)="toggleMinimize()">
+        <img class="h-6 w-6 hover:scale-115 transition-transform duration-200 hover:invert cursor-default" src="images/minimize/minimize32.png" alt="minimize-window"/>
+      </div>
+      <div   (click)="toggleExpand()">
+        <img class="h-6 w-6 hover:scale-115 transition-transform duration-200 hover:invert cursor-default" src="images/maximize/maximize32.png" alt="maximize-window"/>
+      </div>
+      <div (click)="hideChat()">
+        <img class="h-6 w-6 hover:scale-115 transition-transform duration-200 hover:invert cursor-default" src="images/close/close32.png" alt="close-window"/>
+      </div>
+    </div>
+  </div>
+  
+  <div class="flex gap-1">
+    <!-- Button to show the last conversations  -->
+    <button (click)="showChats()" [ngClass]="{
+      'w-[48%]': !isExpanded(),
+      'w-[50%]': isExpanded()
+    }" class="m-1 text-white font-bold border-2 border-white bg-[#478B85] rounded-md active:scale-90 cursor-default transition-all duration-200 ease-in-out">Chat</button>
+    <!-- Button to display followers -->
+    <button (click)="showFollows()" [ngClass]="{
+      'w-[48%]': !isExpanded(),
+      'w-[50%]': isExpanded()
+    }" class="m-1 text-white font-bold border-2 border-white bg-[#478B85] rounded-md active:scale-90 cursor-default transition-all duration-200 ease-in-out">Amigos</button>
+  </div>
+    @if (selectedUser) {
+      <!-- Component to display the chat with the selected user -->
+      <app-chat-conversation [receptor]="selectedUser" [(isExpanded)]="isExpanded"></app-chat-conversation>
+    } @else if (switchOption) {
+      <!-- Component to display the latest chats -->
+      <app-latest-chats (selectedUser)="onSelectedUser($event)" [(isExpanded)]="isExpanded"></app-latest-chats>
+    } @else{
+      <!-- Component to display the contact list -->
+      <app-chat-contact-list (selectedUser)="onSelectedUser($event)" [(isExpanded)]="isExpanded"></app-chat-contact-list>
+    }
+  </div>
+}

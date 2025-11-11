@@ -1,0 +1,97 @@
+<div class="mb-8">
+
+  @if (isLoading) {
+    <div class="absolute bg-white w-full h-[300vh] z-[98]">
+      <app-loading></app-loading>
+    </div>
+  }
+
+  @if (selectedUser) {
+    <!-- Contenido principal -->
+    <div class="w-full md:h-75 overflow-hidden">
+      <img [src]="'images/imagesProfile/' + selectedUser.imageProfile" alt="background image"
+        class="h-49 md:h-70 object-cover object-center w-full">
+    </div>
+
+    <div class="md:mt-10">
+      <div class="absolute ms-[6%] top-50 md:top-65 md:w-40 md:h-40 bg-white rounded-full">
+        <img [src]="baseUrl + selectedUser.avatar" alt="user icon"
+          class="w-25 h-25 border-2 md:w-40 md:h-40 border-[#478B85] rounded-full">
+      </div>
+
+      <div class="block min-h-[8vh]"></div>
+
+      <div class="w-[85%] grid grid-cols-2 justify-self-center">
+        <div class="grid grid-cols-1">
+          <p class="mb-1 text-[.8rem] md:text-[1rem]">{{ selectedUser.username }}</p>
+          <p class="mb-1 text-[.8rem] md:text-[1rem]">{{ selectedUser.email }}</p>
+          <p class="mb-1 text-[.8rem] md:text-[1rem] break-words whitespace-normal">{{ selectedUser.bio }}</p>
+          <p class="mb-1 text-[.8rem] md:text-[1rem]">{{ selectedUser.birthday | date }}</p>
+          <button class="w-[7rem] md:w-[9rem] p-2 mt-2 text-[.8rem] md:text-[1rem] border rounded-md"
+            (click)="toggleFollow(selectedUser)"
+            [ngClass]="{
+              'text-white bg-[#478B85] border-[#478B85]': isFollowing,
+              'text-[#E07F5C] border-[#E07F5C]': !isFollowing
+            }">
+            {{ getFollowButtonText() }}
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2">
+          <div>
+            <p class="text-[.8rem] md:text-[1rem]">Seguidores</p>
+            <span class="text-[.6rem] md:text-[.8rem] text-nowrap">
+              {{ followers.length || 0 }} seguidores
+            </span>
+          </div>
+          <div>
+            <p class="text-[.8rem] md:text-[1rem]">Seguidos</p>
+            <span class="text-[.6rem] md:text-[.8rem] text-nowrap">
+              {{ followed.length || 0 }} seguidos
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="mt-8 mx-auto text-[#478B85]/80">
+
+    <div class="relative min-h-[6rem] md:min-h-[9rem] overflow-hidden"
+         (mouseenter)="hoverOption('Amigos')"
+         (mouseleave)="hoverOption('Nada')">
+      <span
+        class="absolute top-0 left-0 h-full w-1/2 bg-[#E07F5C] transition-transform duration-300 ease-in-out z-[-10] pointer-events-none"
+        [ngClass]="{
+          '-translate-x-0': optionTab === 'Amigos',
+          '-translate-x-full': optionTab !== 'Amigos'
+        }">
+      </span>
+      <span
+        class="absolute top-0 right-0 h-full w-1/2 bg-[#E07F5C] transition-transform duration-300 ease-in-out z-[-10] pointer-events-none"
+        [ngClass]="{
+          'translate-x-0': optionTab === 'Amigos',
+          'translate-x-full': optionTab !== 'Amigos'
+        }">
+      </span>
+      <div class="grid grid-cols-[1fr_2fr_1fr]">
+        <div></div>
+        <div>
+          <app-user-profile-follows [optionTab]="optionTab" class="z-10"
+                                    (loadingComplete)="handleLoadingComplete()">
+          </app-user-profile-follows>
+        </div>
+        <div></div>
+      </div>
+    </div>
+
+    <hr class="mx-auto text-[#478B85]/80">
+
+    <app-user-profile-top3 [userId]="selectedUser.id"
+                           [isLoading]="isLoading"
+                           (loadingComplete)="handleLoadingComplete()">
+    </app-user-profile-top3>
+
+  } @else {
+    <p>Cargando perfil...</p>
+  }
+</div>

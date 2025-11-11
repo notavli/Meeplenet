@@ -1,0 +1,72 @@
+<div class="review-form-container space-y-6 p-6 bg-white shadow-md rounded-2xl max-w-xl mx-auto border border-[#FFB089]">
+
+  <!-- Si ya existe una reseña, mostrarla -->
+  <div *ngIf="hasReview && userReview" class="space-y-4">
+    <h3 class="text-lg font-semibold text-[#777777]">Tu reseña:</h3>
+    <div class="bg-[#FFF3ED] p-4 rounded-xl border border-[#FFB089]">
+      <div class="flex items-center space-x-1 text-yellow-400 font-semibold">
+        <span>⭐</span> {{ userReview.rating }}/10
+      </div>
+      <p class="mt-2 text-[#555] italic">{{ userReview.review_text || 'Sin comentario' }}</p>
+    </div>
+
+    <!-- Botones para editar o cancelar -->
+    <div *ngIf="!isEditing" class="flex gap-2">
+      <button (click)="enableEdit()" class="bg-[#77B9B2] text-white px-4 py-2 rounded-xl hover:bg-[#63a3a0] transition">Editar reseña</button>
+    </div>
+    
+    <div *ngIf="isEditing" class="flex gap-2">
+      <button (click)="cancelEdit()" class="bg-gray-400 text-white px-4 py-2 rounded-xl hover:bg-gray-500 transition">Cancelar</button>
+    </div>
+
+    <!-- Botón para eliminar reseña -->
+    <button (click)="deleteReview()" class="bg-red-400 text-white px-4 py-2 rounded-xl hover:bg-red-600 transition">Eliminar reseña</button>
+  </div>
+
+  <!-- Formulario para crear o editar reseña -->
+  <form *ngIf="!hasReview || isEditing" [formGroup]="reviewForm" (ngSubmit)="postOrUpdateReview()" class="space-y-4">
+<h2 class="text-xl font-bold text-[#77B9B2]">¡Valora este juego!</h2>
+
+    <!-- Puntuación con estrellas -->
+    <div>
+      <label for="rating" class="block font-medium text-[#777] mb-1">Puntuación:</label>
+      <div class="flex space-x-1 text-3xl cursor-pointer">
+        <span *ngFor="let star of stars; let i = index"
+              class="hover:text-yellow-400 transition"
+              [class.text-yellow-400]="isStarFilled(i)"
+              [class.text-gray-300]="!isStarFilled(i)"
+              (click)="setRating(i + 1)">
+          ★
+        </span>
+      </div>
+      <div *ngIf="reviewForm.get('rating')?.invalid && (reviewForm.get('rating')?.dirty || reviewForm.get('rating')?.touched)" class="text-sm text-red-600 mt-1">
+        <small *ngIf="reviewForm.get('rating')?.errors?.['required']">La puntuación es obligatoria.</small>
+        <small *ngIf="reviewForm.get('rating')?.errors?.['min']">Debe ser al menos 1.</small>
+        <small *ngIf="reviewForm.get('rating')?.errors?.['max']">No puede ser mayor a 10.</small>
+      </div>
+    </div>
+
+    <!-- Comentario -->
+    <div>
+      <label for="review_text" class="block font-medium text-[#777] mb-1">Comentario:</label>
+      <textarea id="review_text" formControlName="review_text"
+                class="w-full border border-[#FFB089] rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-[#77B9B2] bg-[#FFF9F7] placeholder:text-[#bbb]"
+                placeholder="Escribe tu reseña aquí" rows="3"></textarea>
+      <div *ngIf="reviewForm.get('review_text')?.invalid && (reviewForm.get('review_text')?.dirty || reviewForm.get('review_text')?.touched)" class="text-sm text-red-600 mt-1">
+        <small *ngIf="reviewForm.get('review_text')?.errors?.['maxlength']">Máximo 500 caracteres.</small>
+      </div>
+    </div>
+
+    <!-- Botón de enviar -->
+    <div>
+      <button type="submit" [disabled]="reviewForm.invalid"
+              class="bg-[#FFB089] text-white px-6 py-2 rounded-xl hover:bg-[#f49d6b] transition disabled:opacity-50 disabled:cursor-not-allowed font-semibold">
+        Publicar
+      </button>
+    </div>
+  </form>
+</div>
+
+
+
+<app-notifications></app-notifications>

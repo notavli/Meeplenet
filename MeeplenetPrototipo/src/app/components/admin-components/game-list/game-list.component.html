@@ -1,0 +1,80 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+@if (isLoading) {
+  <div class="absolute bg-white w-full h-[300vh] z-[98]">
+    <app-loading></app-loading>
+  </div>
+} @else {
+  @if (userService.isLoggedIn()) {
+    <!-- Botón para añadir juego -->
+    <div class="button-container">
+      <button class="btn-insert" [routerLink]="'/crearJuego'">
+        ➕ Añadir Nuevo Juego
+      </button>
+    </div>
+    
+    <!-- Componente del buscador -->
+    <app-buscador-games type="admin"></app-buscador-games>
+
+    <table class="games-table">
+      <thead>
+        <tr>
+
+          <th>Id</th>
+          <th>Nombre</th>
+          <th>Imagen</th>
+          <th>Min Jugadores</th>
+          <th>Max Jugadores</th>
+          <th>Tiempo de juego</th>
+          <th>Valoración</th>
+          <th>Categoria(id)</th>
+          <th>Borrar Juego</th>
+          <th>Editar Juego</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (gameService.games.length > 0) {
+          @for (game of gameService.games; track $index) {
+            <tr>
+
+              <td>{{ game.id }}</td>
+              <td>{{ game.name }}</td>
+              <td><img [src]="game.img" alt="{{ game.name }}" style="width: 50px; height: auto;"></td>
+              <td>{{ game.min_player }}</td>
+              <td>{{ game.max_player }}</td>
+              <td>{{ game.playingtime }} mins</td>
+              <td>{{ game.rating }}</td>
+              <td>{{ game.category_id ? game.category_id : 'N/A' }}</td>
+              <td>
+                <button class="px-5 py-2.5 bg-red-500 hover:bg-red-400 text-white text-sm font-medium rounded-xl shadow-md transition duration-300 ease-in-out" 
+                        (click)="confirmDelete(game.id)">
+                  🗑️ Eliminar
+                </button>
+              </td>
+              <td>
+                <a [routerLink]="'/juegosLista/editar/' + game.id">
+                  <button class="px-5 py-2.5 bg-gray-800 hover:bg-gray-700 text-white text-sm font-medium rounded-xl shadow-md transition duration-300 ease-in-out">
+                    ✏️ Editar
+                  </button>
+                </a>
+              </td>
+            </tr>
+          }
+        } @else {
+          <tr>
+            <td colspan="11" style="text-align: center; font-weight: bold; padding: 10px;">
+              No hay juegos en la base de datos
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <div class="text-center py-8">
+      <p class="text-lg font-semibold">Debes iniciar sesión para acceder a esta página</p>
+      <button class="mt-4 px-4 py-2 bg-blue-500 text-white rounded" [routerLink]="'/login'">
+        Ir al login
+      </button>
+    </div>
+  }
+}

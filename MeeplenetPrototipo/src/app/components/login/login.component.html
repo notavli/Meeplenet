@@ -1,0 +1,113 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+<div class="flex items-center justify-center">
+  <div class="flex flex-col md:flex-row w-[90%] max-w-2xl mx-auto mt-10 shadow-lg rounded-lg overflow-hidden">
+
+    <!-- Left Section: Go to register -->
+    <div class="order-1 md:order-1 w-full md:w-1/2 bg-gradient-to-b from-[#65c8be] via-[#A7D7D3] to-[#578c87] text-white flex items-center justify-center p-6">
+      <div class="text-center">
+        <img src="images/web/logo2.png" alt="MeepleNet logo tipográfico"
+            class="w-full max-w-xs h-auto object-contain mb-6 mx-auto" />
+        <p class="text-xl mb-4">¿Aún no tienes una cuenta?</p>
+        <a routerLink="/register" class="bg-white text-[#77B9B2] px-4 py-2 rounded hover:bg-[#FFB089] hover:text-white transition duration-300 ease-in-out">
+          Regístrate
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Section: Registration Form -->
+    <div class="order-2 md:order-2 w-full md:w-1/2 p-6 bg-white">
+      <p class="text-2xl font-bold mb-6 text-center">Login</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <!-- Email -->
+        <div class="mb-4">
+          <input
+            type="email"
+            formControlName="email"
+            placeholder="Email"
+            class="w-full px-4 py-2 border border-[#77B9B2] rounded focus:outline-none focus:border-[#77B9B2] placeholder-gray-400"
+          />
+          @if (loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+            <div class="text-red-600 text-sm mt-1">
+              @if (loginForm.get('email')?.errors?.['required']) {
+                <div>El email es obligatorio.</div>
+              }
+              @if (loginForm.get('email')?.errors?.['email']) {
+                <div>Introduce un email válido.</div>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="mb-4">
+          <input
+            type="password"
+            formControlName="password"
+            placeholder="Password"
+            class="w-full px-4 py-2 border border-[#77B9B2] rounded focus:outline-none focus:border-[#77B9B2] placeholder-gray-400"
+          />
+          @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+            <div class="text-red-600 text-sm mt-1">
+              @if (loginForm.get('password')?.errors?.['required']) {
+                <div>La contraseña es obligatoria.</div>
+              }
+              @if (loginForm.get('password')?.errors?.['minlength']) {
+                <div>Debe tener al menos 6 caracteres.</div>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Error Message -->
+        @if (errorMessage) {
+          <div class="mb-4 text-red-600 text-center font-semibold">
+            {{ errorMessage }}
+          </div>
+        }
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          [disabled]="loginForm.invalid || isLoading"
+          class="w-full bg-[#f0a681] text-white py-2 rounded focus:outline-none focus:bg-[#5ca5a0] hover:bg-[#5ca5a0] transition duration-300 ease-in-out cursor-pointer">
+          @if (isLoading) {
+            <span>Procesando...</span>
+          } @else {
+            <span>Login</span>
+          }
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="flex items-center my-6">
+        <div class="flex-grow border-t border-gray-300"></div>
+        <span class="mx-4 text-gray-500">o</span>
+        <div class="flex-grow border-t border-gray-300"></div>
+      </div>
+
+      <!-- Google Button -->
+      <div class="mb-4">
+        <asl-google-signin-button
+          type="standard"
+          (click)="signInWithGoogle()"
+        ></asl-google-signin-button>
+      </div>
+
+      <!-- Forgot -->
+      <div class="mt-4 text-center">
+        <a routerLink="/forgot" class="text-sm text-[#77B9B2] hover:text-[#5ca5a0] transition duration-300 ease-in-out">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <div class="mt-6 text-center">
+        <!-- Button back to home -->
+        <a routerLink="/home"
+          class="inline-block bg-[#FFB089] hover:bg-[#77B9B2] text-white font-semibold py-2 px-4 rounded-2xl shadow-md transition duration-300 ease-in-out">
+          ← Volver
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>

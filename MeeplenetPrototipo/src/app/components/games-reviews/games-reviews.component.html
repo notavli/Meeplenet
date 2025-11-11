@@ -1,0 +1,25 @@
+<section *ngIf="reviews.length > 0; else noReviews">
+  <h3 class="text-2xl font-semibold mb-4 text-[#77B9B2]">Reseñas de este juego</h3>
+  <ul class="space-y-4">
+    @for (review of reviews; track review.id) {
+      <li class="bg-white p-4 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <strong class="text-lg font-medium text-[#FFB089]">
+              {{ usernames[review.user_id] || 'Cargando...' }}
+            </strong>
+            <div class="flex items-center space-x-1 text-yellow-400 text-base">
+              <span>⭐</span>
+              <span>{{ review.rating }}/10</span>
+            </div>
+          </div>
+        </div>
+        <p class="mt-2 text-gray-700">{{ review.review_text || '(Sin comentario)' }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<ng-template #noReviews>
+  <p class="text-gray-500 italic">No hay reseñas todavía para este juego.</p>
+</ng-template>

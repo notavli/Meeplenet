@@ -1,0 +1,72 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+<!-- Search engine container -->
+<div class="search-container h-40">
+    <p class="text-[#478B85]">Buscar</p>
+    <!-- Search input -->
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (keyup)="searchGames()"
+        (keydown)="handleKeyDown($event)"
+        placeholder="Buscar juegos por nombre..." 
+        class="px-3 py-1 w-[98%] rounded-md focus:outline-none text-sm text-gray-800 bg-white transition duration-200"
+      />
+    </div>
+  
+  <!-- Loading message -->
+    @if (loading) {
+      <div class="absolute mt-1 ms-2 text-xs text-white">
+        Cargando resultados...
+      </div>
+    }
+  
+  <!-- Not match message -->
+    @if (!loading && searchResults.length === 0 && searchPerformed) {
+      <div class="absolute mt-1 ms-2 text-xs text-white">
+        No se encontraron juegos con el nombre "{{ searchTerm }}"
+      </div>
+    }
+  
+  <!-- Search result -->
+    @if (searchResults.length > 0) {
+        <div class="resultados-container absolute p-2 w-[320px] z-[80] bg-[linear-gradient(to_bottom,rgba(255,255,255,0)_0%,rgba(255,255,255,1)_10%,rgba(255,255,255,1)_100%)] border border-gray-200/80 border-t-0 rounded-md">
+          <p>Resultados ({{ searchResults.length }})</p>
+          <div>
+            @for (game of searchResults; track game.id) {
+              <div class="resultado-item">
+                @if (type === 'admin') {
+                  <a [routerLink]="'/juegosLista/editar/' + game.id"
+                    (keydown)="handleKeyDown($event)"
+                    #item
+                    tabindex="0"
+                    (focus)="setSelectedIndex($index)"
+                    [class.bg-[#E07F5C]]="$index === selectedIndex"
+                    class="px-3 py-1 text-sm text-gray-700 hover:bg-[#E07F5C] focus:outline-none transition flex items-center space-x-2"
+                  >
+                      <span>{{ game.name }}</span>
+                      <img [src]="game.img" alt="{{ game.name }}" class="miniatura-img">
+                  </a>
+                } @else {
+                  <a [routerLink]="'/fichaDelJuego/' + game.id"
+                    (keydown)="handleKeyDown($event)"
+                    #item
+                    tabindex="0"
+                    (focus)="setSelectedIndex($index)"
+                    [class.bg-[#E07F5C]]="$index === selectedIndex"
+                    class="px-3 py-1 text-sm text-gray-700 hover:bg-[#E07F5C] focus:outline-none transition flex items-center rounded-md space-x-2"                  
+                  >
+                    <div class="resultadoBuscador">
+                      <span>{{ game.name }}</span>
+                      <img [src]="game.img" alt="{{ game.name }}" class="miniatura-img">
+                    </div>
+                  </a>
+                }
+              </div>              
+            }
+          </div>
+        </div>
+      }
+      
+  </div>

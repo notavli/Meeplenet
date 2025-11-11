@@ -1,0 +1,118 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+<!-- Description: This component is used to create a new game. It contains a form with various input fields for the game details. The form is validated and the data is sent to the server when the form is submitted. -->
+
+@if (isLoading) {
+  <div class="absolute bg-white w-full h-[300vh] z-[98]">
+    <app-loading></app-loading>
+  </div>
+} @else {
+  @if (userService.isLoggedIn()) {
+    <h2 class="form-title">Añadir Nuevo Juego</h2>
+
+@if (message) {
+  <p class="feedback">{{ message }}</p>
+}
+
+<form [formGroup]="gameForm" (ngSubmit)="postGame()" class="game-form">
+  <div class="form-group">
+    <label for="name">Game Name:</label>
+    <input id="name" formControlName="name" type="text" placeholder="Enter game name" required />
+  </div>
+
+   <!-- Feedback validaciones name -->
+  @if(gameForm.get('name')?.dirty && gameForm.get('name')?.invalid) {
+    @if(gameForm.get('name')?.errors?.['required']) {
+      <p class="text-red-300">El nombre del juego es obligatorio.</p>
+    }
+    @if(gameForm.get('name')?.errors?.['maxlength']) {
+      <p class="text-red-300">(Debe tener como máximo 255 caracteres)</p>
+    }
+  }
+
+  <div class="form-group">
+    <label for="img">Image URL:</label>
+    <input id="img" formControlName="img" type="text" placeholder="Enter im age URL" />
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="min_player">Min Players:</label>
+      <input id="min_player" formControlName="min_player" type="number" min="1" required />
+    </div>
+
+    <div class="form-group">
+      <label for="max_player">Max Players:</label>
+      <input id="max_player" formControlName="max_player" type="number" min="1" required />
+    </div>
+  </div>
+
+     <!-- Feedback validaciones min_player max_player -->
+
+  @if(gameForm.get('min_player')?.dirty && gameForm.get('min_player')?.invalid) {
+    @if(gameForm.get('min_player')?.errors?.['required']) {
+      <p class="text-red-300">Establece un mínimo de jugadores.</p>
+    }
+    @if(gameForm.get('min_player')?.errors?.['min']) {
+      <p class="text-red-300">(Minimo 1)</p>
+    }
+  }
+  @if(gameForm.get('max_player')?.dirty && gameForm.get('max_player')?.invalid) {
+    @if(gameForm.get('max_player')?.errors?.['required']) {
+      <p class="text-red-300">Establece un máximo de jugadores.</p>
+    }
+    @if(gameForm.get('max_player')?.errors?.['min']) {
+      <p class="text-red-300">(Minimo 1)</p>
+    }
+  }
+
+  <div class="form-group">
+    <label for="playingtime">Playing Time (mins):</label>
+    <input id="playingtime" formControlName="playingtime" type="number" min="1" required />
+  </div>
+
+     <!-- Feedback validaciones playing_time -->
+
+  @if(gameForm.get('playingtime')?.dirty && gameForm.get('playingtime')?.invalid) {
+    @if(gameForm.get('playingtime')?.errors?.['required']) {
+      <p class="text-red-300">Establece un tiempo de juego.</p>
+    }
+    @if( gameForm.get('playingtime')?.errors?.['min']) {
+      <p class="text-red-300">(Minimo 5 min)</p>
+    }
+    
+  }
+
+  <div class="form-group">
+    <label for="rating">Rating:</label>
+    <input id="rating" formControlName="rating" type="number" step="0.1" min="0" max="10" />
+  </div>
+
+
+  @if(gameForm.get('rating')?.dirty && gameForm.get('rating')?.invalid) {
+    @if(gameForm.get('rating')?.errors?.['required']) {
+      <p class="text-red-300">Establece una puntuación.</p>
+    }
+    @if(gameForm.get('rating')?.errors?.['min']) {
+      <p class="text-red-300">(Minimo 0)</p>
+    }
+    @if(gameForm.get('rating')?.errors?.['max']) {
+      <p class="text-red-300">(Máximo 10)</p>
+    }}
+
+  <div class="form-group">
+    <label for="category">Category:</label>
+    <input id="category_id" formControlName="category_id" type="number" placeholder="Enter category" />
+  </div>
+
+
+  <button type="submit" class="btn-insert" [disabled]="gameForm.invalid">Añadir nuevo Juego</button>
+ 
+
+</form>
+
+@if (message) {
+  <p class="feedback">{{ message }}</p>
+} } @else {
+
+}
+}

@@ -1,0 +1,101 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+<div class="w-full h-full">
+  <app-page-title [title]="'Formulario de contacto'"></app-page-title>
+  <div class="md:px-8 py-4 my-10 max-w-[70%] md:w-[60%] lg:w-[55%] xl:w-[50%] drop-shadow-md mx-auto">  
+    <form action="" class="p-8" [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+      <div class="my-4">
+        <label for="name" class="hidden"></label>
+        <input class="w-full px-4 py-2 border border-[#77B9B2] rounded focus:outline-none focus:border-[#77B9B2] placeholder-gray-400"
+            type="text" name="name" id="name" placeholder="Nombre"
+            formControlName="name"
+        >
+      </div>
+      @if (contactForm.get('name')?.touched && contactForm.get('name')?.invalid) {
+            <div class="text-red-600 text-center text-sm mt-1">
+              @if (contactForm.get('name')?.errors?.['required']) {
+                <span>El nombre es obligatorio.</span>
+              }
+              @if (contactForm.get('name')?.errors?.['minlength']) {
+                <span>El nombre debe tener mas de dos caracteres.</span>
+              }
+            </div>
+          }
+      <div class="my-4">
+        <label for="email" class="hidden"></label>
+        <input class="w-full px-4 py-2 border border-[#77B9B2] rounded focus:outline-none focus:border-[#77B9B2] placeholder-gray-400"
+            type="text" name="email" id="email" placeholder="Email"
+            formControlName="email"
+            >
+      </div>
+      @if (contactForm.get('email')?.touched && contactForm.get('email')?.invalid) {
+            <div class="text-red-600 text-center text-sm mt-1">
+              @if (contactForm.get('email')?.errors?.['required']) {
+                <span>El email es obligatorio.</span>
+              }
+              @if (contactForm.get('email')?.errors?.['email']) {
+                <span>El formato es incorrecto.</span>
+              }
+            </div>
+          }
+      <div class="my-4">
+        <label for="subject" class="hidden"></label>
+        <select name="" id="" class="w-full px-4 py-2 border border-[#77B9B2] rounded focus:outline-none focus:border-[#77B9B2]"
+        formControlName="subject">
+          <option value="" selected disabled>Seleccione una asunto</option>
+          <option value="Consulta">Consulta</option>
+          <option value="Reclamo">Reclamo</option>
+          <option value="Soporte">Soporte</option>
+        </select>
+      </div>
+      @if (contactForm.get('subject')?.touched && contactForm.get('subject')?.invalid) {
+            <div class="text-red-600 text-center text-sm mt-1">
+              @if (contactForm.get('subject')?.errors?.['required']) {
+                <span>Debe seleccionar un asunto.</span>
+              }
+              @if (contactForm.get('subject')?.errors?.['minlength']) {
+                <span>El nombre debe tener mas de dos caracteres.</span>
+              }
+            </div>
+          }
+      <div class="my-4">
+        <label for="message" class="hidden"></label>
+        <textarea class="w-full h-[10rem] px-4 py-2 resize-none border border-[#77B9B2] rounded focus:outline-none focus:border-[#77B9B2] placeholder-gray-400" 
+            type="text" name="message" id="message" placeholder="Mensaje..." formControlName="message"></textarea>
+      </div>
+      @if (contactForm.get('message')?.touched && contactForm.get('message')?.invalid) {
+            <div class="text-red-600 text-center text-sm mt-1">
+              @if (contactForm.get('message')?.errors?.['required']) {
+                <span>El campo "Mensaje" es obligatorio.</span>
+              }
+              @if (contactForm.get('message')?.errors?.['minlength']) {
+                <span>El mensaje debe tener al menos 10 caracteres como minimo.</span>
+              }
+              @if (contactForm.get('message')?.errors?.['maxlength']) {
+                <span>El mensaje no puede superar los 250 caracteres.</span>
+              }
+            </div>
+          }
+      <div class="my-4 flex flex-row text-nowrap justify-center">
+        <label for="check" class="text-[.8rem]">Acepto el uso de mis datos para contactarme</label>
+        <input class="ms-2 border border-[#77B9B2] rounded focus:outline-none focus:border-[#77B9B2] placeholder-gray-400"
+            type="checkbox" name="check" id="check"
+            formControlName="check">
+      </div>
+      @if (contactForm.get('check')?.touched && contactForm.get('check')?.invalid) {
+            <div class="text-red-600 text-center text-sm mt-1">
+              @if (contactForm.get('check')?.errors?.['required']) {
+                <span>Debe aceptar las condiciones.</span>
+              }
+            </div>
+            }
+      <button [ngClass]="{
+        'hover:bg-[#E07F5C]': !contactForm.valid
+      }" 
+      
+      [disabled]="!contactForm.valid" 
+        class="w-full px-4 py-2 border border-[#77B9B2] rounded focus:outline-none hover:bg-[#77B9B2] hover:text-white transition-all duration-300 ease-in-out">Enviar</button>
+    </form>
+  </div>
+</div>
+<app-notifications></app-notifications>

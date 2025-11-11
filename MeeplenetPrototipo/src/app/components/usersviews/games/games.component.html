@@ -1,0 +1,21 @@
+
+@if (isLoading) {
+  <div class="fixed top-0 left-0 w-full h-full bg-white z-[98] flex justify-center items-center">
+    <app-loading></app-loading>
+  </div>
+}
+
+<app-buscador-games type="user"></app-buscador-games>
+<div class="grid grid-rows-2">
+
+<div class="w-[90%] m-auto justify-center flex flex-row flex-wrap gap-6">
+  @for (item of games | paginate: { 
+    itemsPerPage: itemsPerPage, 
+    currentPage: currentPage, 
+  }; track $index) {
+    <app-games-suggestions [game]="item" ></app-games-suggestions>
+  }
+  
+</div>
+<pagination-controls (pageChange)="currentPage = $event" class="flex justify-end pe-[10%] pt-4"></pagination-controls>
+</div>

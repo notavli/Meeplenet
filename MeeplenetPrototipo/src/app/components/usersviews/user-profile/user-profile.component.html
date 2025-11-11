@@ -1,0 +1,166 @@
+<div class="mb-20">@if (isLoading) {
+  <div class="absolute bg-white w-full h-[300vh] z-[98]">
+    <app-loading></app-loading>
+  </div>
+  }
+  <div class="w-full md:h-75 overflow-hidden">
+    <img [src]="'images/imagesProfile/' + currentUser.imageProfile" alt="background image"
+      class="h-49 md:h-70 object-cover object-center w-full">
+  </div>
+  <div class="md:mt-10">
+    <div class="absolute ms-[6%] top-50 md:top-65 md:w-40 md:h-40 bg-white rounded-full">
+      <div *ngIf="currentUser">
+
+        <img [src]="baseUrl + currentUser.avatar" alt="user icon"
+          class="w-25 h-25 border-2 md:w-40 md:h-40 border-fuchsia-950 rounded-full">
+
+      </div>
+      <a routerLink="/editProfile">
+        <svg
+          class=" absolute w-6 h-6 left-18 top-18 md:left-30 md:top-30 md:w-8 md:h-8 text-[#478B85] bg-white rounded-full cursor-pointer"
+          aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 7.757v8.486M7.757 12h8.486M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        </svg>
+      </a>
+    </div>
+    <div class="min-h-[8vh]"></div>
+    <div class="w-[85%] grid grid-cols-2 justify-self-center ">
+      <div class="grid grid-cols-1">
+        <p class="mb-1 text-[1rem] md:text-[1.25rem] font-bold">{{ currentUser?.username }}</p>
+
+        <p class="mb-1 text-[.8rem] md:text-[1rem]">{{ currentUser?.email }}</p>
+        <p class="mb-1 text-[.8rem] md:text-[1rem] break-words whitespace-normal">{{ currentUser?.bio }}</p>
+        <p class="mb-1 text-[.8rem] md:text-[1rem]">{{ currentUser?.birthday | date }}</p>
+
+      </div>
+      <div class="grid grid-cols-2">
+        <div>
+          <p class="text-[.8rem] md:text-[1rem]">Seguidores</p>
+          <span class="text-[.6rem] md:text-[.8rem] text-nowrap">{{(followers.length > 0) ? followers.length : 0}}
+            seguidores</span>
+        </div>
+        <div>
+          <p class="text-[.8rem] md:text-[1rem]">Seguidos</p>
+          <span class="text-[.6rem] md:text-[.8rem] text-nowrap">{{(followed.length > 0) ? followed.length : 0}}
+            seguidos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="mt-8 mx-auto  text-[#478B85]/80">
+  <div class="min-h-[6rem] md:min-h-[9rem] grid grid-cols-2">
+    <div class="relative overflow-hidden" (mouseenter)="hoverOption('Amigos')" (mouseleave)="hoverOption('Nada')">
+      <span class="absolute top-0 left-0 h-full w-full bg-[#E07F5C] transition-transform duration-300 ease-in-out z-0"
+        [ngClass]="{
+          '-translate-x-0': optionTab === 'Amigos',
+          '-translate-x-full': optionTab !== 'Amigos'
+        }">
+      </span>
+      <div class="grid grid-cols-[1fr_2fr_1fr]">
+        <div></div>
+        <div>
+          <app-user-profile-follows [optionTab]="optionTab" class="z-10"></app-user-profile-follows>
+        </div>
+        <div></div>
+      </div>
+    </div>
+
+    <div class="relative overflow-hidden" (mouseenter)="hoverOption('Sesiones')" (mouseleave)="hoverOption('Nada')">
+      <span class="absolute top-0 left-0 h-full w-full bg-[#478B85] transition-transform duration-300 ease-in-out"
+        [ngClass]="{
+          'translate-x-0': optionTab === 'Sesiones',
+          'translate-x-full': optionTab !== 'Sesiones'
+        }">
+      </span>
+      <div class="grid grid-cols-[1fr_2fr_1fr]">
+        <div></div>
+        <div class="flex flex-col items-center">
+          <a [routerLink]="'/sessions'" class="flex justify-items-center place-items-center">
+            <h3 [ngClass]="{
+              'text-white': optionTab === 'Sesiones'
+            }" class="text-center text-[#478B85] font-bold text-[1.5rem] md:text-[2rem] lg:text-[2.5rem] z-10">
+              <i>Sesiones</i></h3>
+            <svg [ngClass]="{
+              'text-white': optionTab === 'Sesiones'
+            }" class="w-6 h-6 text-[#478B85] md:w-8 md:h-8 lg:w-10 lg:h-10 z-10" aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd"
+                d="M5 5a1 1 0 0 0 1-1 1 1 0 1 1 2 0 1 1 0 0 0 1 1h1a1 1 0 0 0 1-1 1 1 0 1 1 2 0 1 1 0 0 0 1 1h1a1 1 0 0 0 1-1 1 1 0 1 1 2 0 1 1 0 0 0 1 1 2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a2 2 0 0 1 2-2ZM3 19v-7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm6.01-6a1 1 0 1 0-2 0 1 1 0 0 0 2 0Zm2 0a1 1 0 1 1 2 0 1 1 0 0 1-2 0Zm6 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0Zm-10 4a1 1 0 1 1 2 0 1 1 0 0 1-2 0Zm6 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0Zm2 0a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z"
+                clip-rule="evenodd" />
+            </svg>
+          </a>
+          <a [routerLink]="'/sessions/create'" class="flex flex-row items-center my-auto z-10">
+            <p [ngClass]="{
+                'text-white': optionTab === 'Sesiones'
+              }" class="text-[#478B85] text-[1rem] z-10"><i>Crear sesion</i>
+            </p>
+            <svg [ngClass]="{
+              'text-white z-10': optionTab === 'Sesiones'
+            }" class="w-4 h-4 md:w-6 md:h-6 text-[#478B85]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+              width="24" height="24" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 7.757v8.486M7.757 12h8.486M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+          </a>
+        </div>
+        <div></div>
+      </div>
+    </div>
+  </div>
+  <hr class="mx-auto  text-[#478B85]/80">
+  <app-user-profile-top3 [userId]="currentUser?.id" [isLoading]="isLoading"
+    (loadingComplete)="handleLoadingComplete()"></app-user-profile-top3>
+
+</div>
+
+
+
+
+
+
+<!-- <div class="w-full h-50">
+  <img src="images/web/profileBackground2.png" alt="background image" class="h-48 object-cover object-center md:h-100 w-full">
+</div>
+<div class="grid gap-5">
+  <div class="bg-gray-200 drop-shadow-lg max-w-fit w-90 h-30 ml-70 mt-35 hidden md:block rounded-xl p-4 text-wrap">
+    <p class="text-[0.8rem] text-center text-[#478B85] font-semibold m-auto p-2">
+      {{ currentUser?.bio }}
+    </p>
+  </div>
+  <div>
+    <div class="absolute left-13 top-50 md:left-20 md:top-94 md:w-40 md:h-40 bg-white rounded-full">
+      <img src="{{ currentUser?.avatar }}" alt="user icon" class="w-25 h-25 border-2 md:w-40 md:h-40 border-[#478B85] rounded-full">
+      <a routerLink="editProfile">
+        <svg class=" absolute w-6 h-6 left-18 top-18 md:left-30 md:top-30 md:w-8 md:h-8 text-[#478B85] bg-white rounded-full cursor-pointer" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 7.757v8.486M7.757 12h8.486M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+        </svg>  
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-2 mt-10 md:mt-0 mb-10">
+  <div class="p-4 pt-6">
+    
+    <app-user-profile-follows></app-user-profile-follows>
+    
+    <div class="flex gap-2 justify-center">
+      <h3 class="text-center text-[#478B85] font-bold text-[1.5rem] md:text-[2rem] lg:text-[2.5rem]"><i>Sesiones</i></h3>
+      <a href="" class="my-auto">
+        <svg class="w-6 h-6 text-[#478B85] md:w-8 md:h-8 lg:w-10 lg:h-10" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+          <path fill-rule="evenodd" d="M5 5a1 1 0 0 0 1-1 1 1 0 1 1 2 0 1 1 0 0 0 1 1h1a1 1 0 0 0 1-1 1 1 0 1 1 2 0 1 1 0 0 0 1 1h1a1 1 0 0 0 1-1 1 1 0 1 1 2 0 1 1 0 0 0 1 1 2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a2 2 0 0 1 2-2ZM3 19v-7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm6.01-6a1 1 0 1 0-2 0 1 1 0 0 0 2 0Zm2 0a1 1 0 1 1 2 0 1 1 0 0 1-2 0Zm6 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0Zm-10 4a1 1 0 1 1 2 0 1 1 0 0 1-2 0Zm6 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0Zm2 0a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z" clip-rule="evenodd"/>
+        </svg>   
+      </a>
+    </div>
+  </div>
+  
+  <div class="p-4 left-5">
+    <app-user-profile-top3 type="collection" [isLoading]="isLoading" 
+    (loadingComplete)="handleLoadingComplete()"></app-user-profile-top3>
+    <app-user-profile-top3 type="favourites" [isLoading]="isLoading" 
+    (loadingComplete)="handleLoadingComplete()"></app-user-profile-top3>
+    <app-user-profile-top3 type="wishlist" [isLoading]="isLoading" 
+    (loadingComplete)="handleLoadingComplete()"></app-user-profile-top3>
+  </div>
+</div>  -->

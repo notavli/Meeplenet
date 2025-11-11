@@ -1,0 +1,50 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+<!-- Navbar -->
+<nav class="relative flex items-center h-14 z-[99] mb-14">
+  <!-- Navbar Background -->
+  <div class="fixed h-14 shadow-lg bg-[#FEEDE1] w-full z-[99]"></div>
+  <!-- Navbar Left Controls -->
+  <div class="fixed left-[2%] flex z-[99]">
+    <!-- Web Logo -->
+    <a href="home" class="p-2">
+      <img src="images/web/MeeplenetLogo.png" alt="logo de meeplenet" class="h-8">  
+    </a>
+  </div>
+  
+  <!-- Navbar Right Controls -->
+  <div class="fixed right-[2%] flex z-[99]">
+    <div class="hidden md:block">
+      <div class="grid grid-cols-2 gap-2">
+        <!-- Registrarse -->
+        <a routerLink="/register" class="text-[#E07F5C] font-medium hover:text-white hover:outline-2 duration-200 ease-in hover:bg-[#E07F5C] px-4 py-2 rounded-md transition-all">Registrarse</a>
+        <!-- Iniciar Sesión -->
+        <a routerLink="/login" class="text-[#478B85] font-medium hover:text-white hover:outline-2 duration-200 ease-in hover:bg-[#478B85] px-4 py-2 rounded-md transition-all">Iniciar Sesión</a>
+      </div>
+    </div>
+    <div class="block md:hidden">
+      <!-- Dropdown Menú Controls -->
+      <input type="checkbox" id="dropdown" class="peer hidden">
+      <label for="dropdown" class="flex cursor-pointer px-4 rounded-md ps-4 font-extrabold text-2xl text-[#478B85]">Menú 
+        <!-- Dropdown Menú Arrow Image -->
+        <svg class="w-6 h-6 my-2 p-1" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 10">
+          <path d="M15.434 1.235A2 2 0 0 0 13.586 0H2.414A2 2 0 0 0 1 3.414L6.586 9a2 2 0 0 0 2.828 0L15 3.414a2 2 0 0 0 .434-2.179Z"/>
+        </svg>
+      </label>
+      <!-- Dropdown Menú Links -->
+      <label for="dropdown" class="fixed inset-0 bg-transparent bg-blend-color-burn hidden peer-checked:block"></label>
+      <!-- Register link -->
+      <div class="absolute right-0 mt-2 w-48 bg-white border border-[#478B85] rounded-md shadow-lg opacity-0 invisible peer-checked:opacity-100 peer-checked:visible transition">
+        <a routerLink="/register" class="relative group block px-4 py-2 font-bold overflow-hidden text-[#E07F5C] transition-all duration-450 ease-in-out  hover:rounded-sm hover:text-2xl hover:text-white">
+          <span class="absolute inset-0 bg-[#E07F5C] transform translate-x-full group-hover:translate-x-0 transition-transform duration-200 ease-in-out"></span>
+          <span class="relative">Registrarse</span>
+        </a>
+        <!-- Login link -->
+        <a routerLink="/login" class="relative group block px-4 py-2 font-bold overflow-hidden text-[#478B85] transition-all duration-450 ease-in-out  hover:rounded-sm hover:text-2xl hover:text-white">
+          <span class="absolute inset-0 bg-[#478B85] transform translate-x-full group-hover:translate-x-0 transition-transform duration-200 ease-in-out"></span>
+          <span class="relative">Iniciar Sesión</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

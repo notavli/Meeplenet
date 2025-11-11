@@ -1,0 +1,101 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+
+@if (isLoading) {
+<div class="absolute bg-white w-full h-[300vh] z-[98]">
+  <app-loading></app-loading>
+</div>
+} @else {
+@if (userService.isLoggedIn()) {
+<div class="max-w-md mx-auto p-6 bg-white rounded-lg shadow-md">
+  <h3 class="text-2xl font-bold mb-6 text-center">Crear Usuario</h3>
+
+  <form [formGroup]="userForm" (ngSubmit)="postUser()" class="space-y-4">
+
+    <div>
+      <label for="username" class="block text-sm font-medium text-gray-700">Nombre de usuario:</label>
+      <input id="username" type="text" formControlName="username" required
+        class="mt-1 block w-full p-2 border rounded-md shadow-sm">
+
+      @if(userForm.get('username')?.dirty && userForm.get('username')?.invalid) {
+      @if(userForm.get('username')?.errors?.['required']) {
+      <p class="mt-1 text-sm text-red-600">El username es obligatorio.</p>
+      }
+      @if(userForm.get('username')?.errors?.['maxlength']) {
+      <p class="mt-1 text-sm text-red-600">(Máximo 255 caracteres)</p>
+      }
+      @if(userForm.get('username')?.errors?.['pattern']) {
+      <p class="mt-1 text-sm text-red-600">Carácteres no válidos (solo letras, números y guion bajo).</p>
+      }
+      }
+    </div>
+
+    <div>
+      <label for="email" class="block text-sm font-medium text-gray-700">Email:</label>
+      <input id="email" type="email" formControlName="email" required
+        class="mt-1 block w-full p-2 border rounded-md shadow-sm">
+
+      @if(userForm.get('email')?.dirty && userForm.get('email')?.invalid) {
+      @if(userForm.get('email')?.errors?.['required']) {
+      <p class="mt-1 text-sm text-red-600">El email es obligatorio.</p>
+      }
+      @if(userForm.get('email')?.errors?.['email']) {
+      <p class="mt-1 text-sm text-red-600">El email no es válido.</p>
+      }
+      @if(userForm.get('email')?.errors?.['maxlength']) {
+      <p class="mt-1 text-sm text-red-600">(Máximo 255 caracteres)</p>
+      }
+      }
+    </div>
+
+    <div>
+      <label for="password" class="block text-sm font-medium text-gray-700">Contraseña:</label>
+      <input id="password" type="password" formControlName="password" required
+        class="mt-1 block w-full p-2 border rounded-md shadow-sm">
+
+      @if(userForm.get('password')?.dirty && userForm.get('password')?.invalid) {
+      @if(userForm.get('password')?.errors?.['required']) {
+      <p class="mt-1 text-sm text-red-600">La contraseña es obligatoria.</p>
+      }
+      @if(userForm.get('password')?.errors?.['minlength']) {
+      <p class="mt-1 text-sm text-red-600">La contraseña debe tener al menos 8 caracteres.</p>
+      }
+      }
+    </div>
+
+    <div>
+      <label for="birthday" class="block text-sm font-medium text-gray-700">Fecha de nacimiento:</label>
+      <input id="birthday" type="date" formControlName="birthday"
+        class="mt-1 block w-full p-2 border rounded-md shadow-sm">
+
+      @if(userForm.get('birthday')?.dirty && userForm.get('birthday')?.invalid) {
+      @if(userForm.get('birthday')?.errors?.['required']) {
+      <p class="mt-1 text-sm text-red-600">La fecha de nacimiento es obligatoria.</p>
+      }
+      }
+    </div>
+
+<label class="inline-flex items-center space-x-2 cursor-pointer">
+  <input type="checkbox" formControlName="is_admin" class="h-5 w-5 text-blue-600" />
+  <span class="text-gray-700 font-medium">Administrador</span>
+</label>
+
+
+
+    <div>
+      <button type="submit" [disabled]="userForm.invalid"
+        class="w-full px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400">
+        Crear Usuario
+      </button>
+    </div>
+
+    @if (message) {
+    <p>
+      {{ message }}
+    </p>
+    }
+  </form>
+</div>
+} @else {
+
+}
+}

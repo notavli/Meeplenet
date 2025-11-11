@@ -1,0 +1,44 @@
+<!-- Authors: Daniel Martinez, Ahsan Shabbir, Emiliano Carrizo -->
+ 
+<div class="search-container">
+    <h2>Buscar</h2>
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (keyup)="searchUsers()"
+        placeholder="Buscar juegos por nombre..." 
+      />
+    </div>
+  
+    @if (loading) {
+      <div>
+        Cargando resultados...
+      </div>
+    }
+  
+    @if (!loading && searchResults.length === 0 && searchPerformed) {
+      <div>
+        No se encontraron juegos con el nombre "{{ searchTerm }}"
+      </div>
+    }
+  
+    @if (searchResults.length > 0) {
+      <div class="resultados-container">
+        <h3>Resultados ({{ searchResults.length }})</h3>
+        <div class="resultados-lista">
+          @for (user of searchResults; track user.id) {
+            <div class="resultado-item">
+              <a [routerLink]="'/usuariosLista/editar/' + user.id">
+                <div class="resultadoBuscador">
+                  <span>{{ user.username }}</span>
+                  <img [src]="user.avatar" alt="{{ user.avatar }}" class="miniatura-img">
+                </div>
+              </a>
+            </div>              
+          }
+        </div>
+      </div>
+    }
+    
+</div>
